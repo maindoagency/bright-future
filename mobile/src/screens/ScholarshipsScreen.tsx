@@ -22,6 +22,23 @@ import type { RootStackParamList } from "../navigation";
 import { colors, spacing } from "../theme";
 import type { ScholarshipMatch } from "../types";
 
+function formatDeadline(deadline: string): string {
+  const target = new Date(`${deadline}T12:00:00`);
+  const now = new Date();
+  const days = Math.ceil(
+    (target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24),
+  );
+  const formatted = target.toLocaleDateString("en-ZA", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  if (days < 0) return `Closed · was ${formatted}`;
+  if (days === 0) return `Due today · ${formatted}`;
+  if (days <= 30) return `${days} days left · ${formatted}`;
+  return `Due ${formatted}`;
+}
+
 export function ScholarshipsScreen() {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -156,7 +173,7 @@ export function ScholarshipsScreen() {
             </View>
             <Text style={styles.meta}>{item.provider}</Text>
             <Text style={styles.amount}>
-              {item.amount} · due {item.deadline}
+              {item.amount} · {formatDeadline(item.deadline)}
             </Text>
             <Text style={styles.bio}>{item.description}</Text>
             <Text style={styles.eligibility}>

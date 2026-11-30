@@ -150,7 +150,12 @@ export function DashboardScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.rowTitle}>{s.name}</Text>
               <Text style={styles.rowMeta}>
-                {s.amount} · due {s.deadline}
+                {s.amount} · due{" "}
+                {new Date(`${s.deadline}T12:00:00`).toLocaleDateString("en-ZA", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
               </Text>
             </View>
             <MatchBadge score={s.score} />
