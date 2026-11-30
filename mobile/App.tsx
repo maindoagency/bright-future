@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { StatusBar } from "expo-status-bar";
 import { Text } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { WebShell } from "./src/components/WebShell";
 import type { MainTabParamList, RootStackParamList } from "./src/navigation";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { HomeScreen } from "./src/screens/HomeScreen";
@@ -112,26 +113,28 @@ function MainTabs() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <NavigationContainer theme={navTheme}>
-        <StatusBar style="dark" />
-        <Stack.Navigator>
-          <Stack.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Onboard"
-            component={OnboardScreen}
-            options={{ title: "Get matched" }}
-          />
-          <Stack.Screen
-            name="Main"
-            component={MainTabs}
-            options={{ headerShown: false }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
+      <WebShell>
+        <NavigationContainer theme={navTheme}>
+          <StatusBar style="dark" />
+          <Stack.Navigator>
+            <Stack.Screen
+              name="Home"
+              component={HomeScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="Onboard"
+              component={OnboardScreen}
+              options={{ title: "Get matched" }}
+            />
+            <Stack.Screen
+              name="Main"
+              component={MainTabs}
+              options={{ headerShown: false }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </WebShell>
     </SafeAreaProvider>
   );
 }
