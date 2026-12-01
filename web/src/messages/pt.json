@@ -12,7 +12,8 @@
     "howItWorks": "Como funciona",
     "about": "Sobre",
     "login": "Entrar",
-    "getStarted": "Começar"
+    "getStarted": "Começar",
+    "joblift": "JobLift"
   },
   "footer": {
     "tagline": "Uma plataforma. Mais oportunidades. Futuros mais brilhantes.",
@@ -23,7 +24,8 @@
     "legal": "Legal",
     "privacy": "Política de privacidade",
     "terms": "Termos",
-    "safeguarding": "Proteção"
+    "safeguarding": "Proteção",
+    "joblift": "JobLift"
   },
   "home": {
     "headline": "Uma plataforma. Mais oportunidades. Futuros mais brilhantes.",
@@ -129,5 +131,42 @@
   "common": {
     "error": "Algo correu mal",
     "loading": "A carregar…"
+  },
+  "joblift": {
+    "brand": "JobLift",
+    "comingSoonTitle": "Um futuro mais brilhante começa com a oportunidade certa.",
+    "comingSoonBody": "Quem procura emprego e pequenas empresas raramente se encontram no mesmo lugar. O JobLift liga pessoas e negócios através de matching baseado em competências.",
+    "comingSoonBadge": "O JobLift está a caminho",
+    "forSeekersTitle": "Para candidatos",
+    "forSeekersBody": "Mostre competências, descubra funções compatíveis, candidate-se e acompanhe cada passo.",
+    "forBusinessTitle": "Para pequenas empresas",
+    "forBusinessBody": "Publique vagas, encontre pessoas por competências reais, gerencie candidaturas e contrate com clareza.",
+    "featuresTitle": "O que vem a seguir",
+    "feature1": "Matching por competências com explicações claras",
+    "feature2": "Ferramentas de CV, candidaturas e entrevistas",
+    "feature3": "Espaços de recrutamento verificados para PMEs",
+    "earlyAccessTitle": "Acesso antecipado",
+    "name": "Nome",
+    "email": "Email",
+    "country": "País",
+    "intent": "Tenho interesse como",
+    "intentSeeker": "Candidato",
+    "intentEmployer": "Pequena empresa / Empregador",
+    "intentPartner": "Parceiro / Organização",
+    "consent": "Quero receber novidades de lançamento da BrightFuture",
+    "join": "Entrar na lista",
+    "joining": "A registar…",
+    "joined": "Está na lista. Entraremos em contacto.",
+    "shareTitle": "Partilhar JobLift",
+    "shareText": "Algo empolgante está a chegar! O JobLift vai ligar candidatos a pequenas empresas com matching por competências. JobLift está a caminho!",
+    "copyLink": "Copiar link",
+    "copied": "Link copiado",
+    "browseJobs": "Explorar vagas",
+    "jobsTitle": "Vagas JobLift",
+    "jobsIntro": "Oportunidades publicadas por pequenas empresas verificadas.",
+    "openMarketplace": "Pré-visualizar marketplace",
+    "seekersPageTitle": "JobLift para candidatos",
+    "businessPageTitle": "JobLift para empresas",
+    "matchLabel": "compatibilidade"
   }
 }

@@ -70,6 +70,30 @@ export const routing = defineRouting({
       es: "/proteccion",
       fr: "/protection",
     },
+    "/joblift": {
+      en: "/joblift",
+      pt: "/joblift",
+      es: "/joblift",
+      fr: "/joblift",
+    },
+    "/joblift/jobs": {
+      en: "/joblift/jobs",
+      pt: "/joblift/vagas",
+      es: "/joblift/empleos",
+      fr: "/joblift/emplois",
+    },
+    "/joblift/for-seekers": {
+      en: "/joblift/for-seekers",
+      pt: "/joblift/para-candidatos",
+      es: "/joblift/para-candidatos",
+      fr: "/joblift/pour-candidats",
+    },
+    "/joblift/for-businesses": {
+      en: "/joblift/for-businesses",
+      pt: "/joblift/para-empresas",
+      es: "/joblift/para-empresas",
+      fr: "/joblift/pour-entreprises",
+    },
   },
 });
 

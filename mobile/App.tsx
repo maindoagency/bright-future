@@ -11,6 +11,7 @@ import i18n, { loadStoredLanguage } from "./src/i18n";
 import type { MainTabParamList, RootStackParamList } from "./src/navigation";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { HomeScreen } from "./src/screens/HomeScreen";
+import { JobLiftScreen } from "./src/screens/JobLiftScreen";
 import { MentorsScreen } from "./src/screens/MentorsScreen";
 import { OnboardScreen } from "./src/screens/OnboardScreen";
 import { ProgressScreen } from "./src/screens/ProgressScreen";
@@ -98,6 +99,17 @@ function MainTabs() {
           title: t("tabs.scholarships"),
           tabBarLabel: ({ focused }) => (
             <TabLabel label={t("tabs.scholarships")} focused={focused} />
+          ),
+          tabBarIcon: () => null,
+        }}
+      />
+      <Tab.Screen
+        name="JobLift"
+        component={JobLiftScreen}
+        options={{
+          title: t("tabs.joblift"),
+          tabBarLabel: ({ focused }) => (
+            <TabLabel label={t("tabs.joblift")} focused={focused} />
           ),
           tabBarIcon: () => null,
         }}

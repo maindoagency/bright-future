@@ -10,7 +10,8 @@
     "home": "Inicio",
     "mentors": "Mentores",
     "scholarships": "Becas",
-    "progress": "Progreso"
+    "progress": "Progreso",
+    "joblift": "JobLift"
   },
   "onboard": {
     "title": "Crea tu perfil de estudiante",
@@ -39,5 +40,25 @@
     "pt": "Português",
     "es": "Español",
     "fr": "Français"
+  },
+  "joblift": {
+    "comingSoonTitle": "Un futuro más brillante empieza con la oportunidad correcta.",
+    "comingSoonBody": "Quienes buscan empleo y las pequeñas empresas rara vez se encuentran en el mismo lugar. JobLift los conecta con coincidencia basada en habilidades.",
+    "comingSoonBadge": "JobLift está en camino",
+    "forSeekersTitle": "Para candidatos",
+    "earlyAccessTitle": "Acceso anticipado",
+    "name": "Nombre",
+    "email": "Correo",
+    "country": "País",
+    "intentSeeker": "Candidato",
+    "intentEmployer": "Empleador",
+    "intentPartner": "Socio",
+    "join": "Unirme a la lista",
+    "joining": "Registrando…",
+    "joined": "Ya estás en la lista. Te contactaremos.",
+    "shareTitle": "Compartir JobLift",
+    "shareText": "¡Algo emocionante se acerca! JobLift conectará candidatos con pequeños negocios mediante coincidencia por habilidades.",
+    "jobsTitle": "Explorar empleos",
+    "jobsIntro": "Oportunidades publicadas por pequeños negocios verificados."
   }
 }

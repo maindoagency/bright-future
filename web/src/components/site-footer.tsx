@@ -37,6 +37,11 @@ export function SiteFooter() {
                 {t("forProviders")}
               </Link>
             </li>
+            <li>
+              <Link className="hover:text-[var(--bf-teal)]" href="/joblift">
+                {t("joblift")}
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="text-sm text-[var(--bf-muted)]">

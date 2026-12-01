@@ -69,6 +69,51 @@ export const api = {
     request<MatchedScholarship[]>("/scholarships/matches/", {}, token, lang),
   mentorMatches: (token: string, lang?: string) =>
     request<MatchedMentor[]>("/mentors/matches/", {}, token, lang),
+  jobliftFlags: () =>
+    request<{ joblift_coming_soon: boolean; joblift_enabled: boolean }>(
+      "/joblift/flags/",
+    ),
+  jobliftEarlyAccess: (payload: EarlyAccessPayload) =>
+    request<{ id: string }>("/joblift/early-access/", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  jobs: (lang?: string) => request<JobListing[]>("/jobs/", {}, null, lang),
+  jobMatches: (token: string, lang?: string) =>
+    request<MatchedJob[]>("/jobs/matches/", {}, token, lang),
+  activateJobSeeker: (token: string) =>
+    request<{ id: string }>("/jobseekers/activate/", { method: "POST" }, token),
+};
+
+export type EarlyAccessPayload = {
+  name: string;
+  email: string;
+  country?: string;
+  preferred_language?: string;
+  intent: "job_seeker" | "employer" | "partner";
+  consent_communications: boolean;
+};
+
+export type JobListing = {
+  id: string;
+  title: string;
+  description: string;
+  business_name: string;
+  city: string;
+  country: string;
+  employment_type: string;
+  working_arrangement: string;
+  salary_min: string | null;
+  salary_max: string | null;
+  currency: string;
+  translation_status?: string;
+};
+
+export type MatchedJob = JobListing & {
+  score: number;
+  reasons: string[];
+  skills_matched: string[];
+  skills_missing: string[];
 };
 
 export type Tokens = { access: string; refresh: string };

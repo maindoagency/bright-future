@@ -22,6 +22,7 @@ export function SiteHeader() {
   const links = [
     { href: "/scholarships" as const, label: t("scholarships") },
     { href: "/mentors" as const, label: t("mentors") },
+    { href: "/joblift" as const, label: t("joblift") },
     { href: "/how-it-works" as const, label: t("howItWorks") },
     { href: "/about" as const, label: t("about") },
   ];

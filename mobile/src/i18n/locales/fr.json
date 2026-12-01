@@ -10,7 +10,8 @@
     "home": "Accueil",
     "mentors": "Mentors",
     "scholarships": "Bourses",
-    "progress": "Progrès"
+    "progress": "Progrès",
+    "joblift": "JobLift"
   },
   "onboard": {
     "title": "Créez votre profil apprenant",
@@ -39,5 +40,25 @@
     "pt": "Português",
     "es": "Español",
     "fr": "Français"
+  },
+  "joblift": {
+    "comingSoonTitle": "Un avenir plus lumineux commence par la bonne opportunité.",
+    "comingSoonBody": "Chercheurs d’emploi et petites entreprises se croisent rarement au même endroit. JobLift les relie grâce à un matching fondé sur les compétences.",
+    "comingSoonBadge": "JobLift arrive bientôt",
+    "forSeekersTitle": "Pour les candidats",
+    "earlyAccessTitle": "Accès anticipé",
+    "name": "Nom",
+    "email": "E-mail",
+    "country": "Pays",
+    "intentSeeker": "Candidat",
+    "intentEmployer": "Employeur",
+    "intentPartner": "Partenaire",
+    "join": "Rejoindre la liste",
+    "joining": "Inscription…",
+    "joined": "Vous êtes sur la liste. Nous vous recontacterons.",
+    "shareTitle": "Partager JobLift",
+    "shareText": "Quelque chose d’excitant arrive ! JobLift connectera candidats et petites entreprises grâce au matching par compétences.",
+    "jobsTitle": "Parcourir les offres",
+    "jobsIntro": "Opportunités publiées par des petites entreprises vérifiées."
   }
 }

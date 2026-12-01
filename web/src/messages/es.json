@@ -12,7 +12,8 @@
     "howItWorks": "Cómo funciona",
     "about": "Acerca de",
     "login": "Iniciar sesión",
-    "getStarted": "Empezar"
+    "getStarted": "Empezar",
+    "joblift": "JobLift"
   },
   "footer": {
     "tagline": "Una plataforma. Más oportunidades. Futuros más brillantes.",
@@ -23,7 +24,8 @@
     "legal": "Legal",
     "privacy": "Política de privacidad",
     "terms": "Términos",
-    "safeguarding": "Protección"
+    "safeguarding": "Protección",
+    "joblift": "JobLift"
   },
   "home": {
     "headline": "Una plataforma. Más oportunidades. Futuros más brillantes.",
@@ -129,5 +131,42 @@
   "common": {
     "error": "Algo salió mal",
     "loading": "Cargando…"
+  },
+  "joblift": {
+    "brand": "JobLift",
+    "comingSoonTitle": "Un futuro más brillante empieza con la oportunidad correcta.",
+    "comingSoonBody": "Quienes buscan empleo y las pequeñas empresas rara vez se encuentran en el mismo lugar. JobLift los conecta con coincidencia basada en habilidades.",
+    "comingSoonBadge": "JobLift está en camino",
+    "forSeekersTitle": "Para candidatos",
+    "forSeekersBody": "Muestra tus habilidades, descubre roles afines, postula y sigue cada paso.",
+    "forBusinessTitle": "Para pequeños negocios",
+    "forBusinessBody": "Publica vacantes, encuentra personas por habilidades reales y contrata con claridad.",
+    "featuresTitle": "Lo que viene",
+    "feature1": "Coincidencia por habilidades con explicaciones claras",
+    "feature2": "CV, postulaciones y programación de entrevistas",
+    "feature3": "Espacios de reclutamiento verificados para pymes",
+    "earlyAccessTitle": "Acceso anticipado",
+    "name": "Nombre",
+    "email": "Correo",
+    "country": "País",
+    "intent": "Me interesa como",
+    "intentSeeker": "Candidato",
+    "intentEmployer": "Pequeño negocio / Empleador",
+    "intentPartner": "Socio / Organización",
+    "consent": "Enviadme novedades del lanzamiento de BrightFuture",
+    "join": "Unirme a la lista",
+    "joining": "Registrando…",
+    "joined": "Ya estás en la lista. Te contactaremos.",
+    "shareTitle": "Compartir JobLift",
+    "shareText": "¡Algo emocionante se acerca! JobLift conectará candidatos con pequeños negocios mediante coincidencia por habilidades.",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "browseJobs": "Explorar empleos",
+    "jobsTitle": "Empleos JobLift",
+    "jobsIntro": "Oportunidades publicadas por pequeños negocios verificados.",
+    "openMarketplace": "Vista previa del marketplace",
+    "seekersPageTitle": "JobLift para candidatos",
+    "businessPageTitle": "JobLift para empresas",
+    "matchLabel": "coincidencia"
   }
 }

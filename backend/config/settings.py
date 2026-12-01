@@ -41,6 +41,13 @@ INSTALLED_APPS = [
     "apps.notifications",
     "apps.audit_logs",
     "apps.platform_admin",
+    "apps.skills",
+    "apps.businesses",
+    "apps.job_seekers",
+    "apps.jobs",
+    "apps.job_applications",
+    "apps.candidate_matching",
+    "apps.interviews",
 ]
 
 MIDDLEWARE = [

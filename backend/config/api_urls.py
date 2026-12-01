@@ -32,6 +32,23 @@ from apps.platform_admin.views import (
     PlatformUserListView,
     TranslationCompletenessView,
 )
+from apps.jobs.views import (
+    ActivateJobSeekerView,
+    CandidateRecommendationsView,
+    EarlyAccessView,
+    EmployerJobCreateView,
+    EmployerJobPublishView,
+    EmployerRegisterBusinessView,
+    JobApplicationListCreateView,
+    JobApplicationSubmitView,
+    JobDetailView,
+    JobLiftAdminOverviewView,
+    JobLiftFlagsView,
+    JobListView,
+    JobMatchesView,
+    JobSeekerMeView,
+    SkillListView,
+)
 from apps.scholarships.views import (
     ProviderScholarshipCreateView,
     ProviderScholarshipPublishView,
@@ -97,4 +114,23 @@ urlpatterns = [
         "platform-admin/translations/completeness/",
         TranslationCompletenessView.as_view(),
     ),
+    # JobLift
+    path("joblift/flags/", JobLiftFlagsView.as_view()),
+    path("joblift/early-access/", EarlyAccessView.as_view()),
+    path("skills/", SkillListView.as_view()),
+    path("jobs/", JobListView.as_view()),
+    path("jobs/matches/", JobMatchesView.as_view()),
+    path("jobs/<uuid:job_id>/", JobDetailView.as_view()),
+    path("jobs/<uuid:job_id>/candidates/", CandidateRecommendationsView.as_view()),
+    path("jobseekers/activate/", ActivateJobSeekerView.as_view()),
+    path("jobseekers/me/", JobSeekerMeView.as_view()),
+    path("employers/businesses/", EmployerRegisterBusinessView.as_view()),
+    path("employers/jobs/", EmployerJobCreateView.as_view()),
+    path("employers/jobs/<uuid:job_id>/publish/", EmployerJobPublishView.as_view()),
+    path("job-applications/", JobApplicationListCreateView.as_view()),
+    path(
+        "job-applications/<uuid:application_id>/submit/",
+        JobApplicationSubmitView.as_view(),
+    ),
+    path("platform-admin/joblift/", JobLiftAdminOverviewView.as_view()),
 ]

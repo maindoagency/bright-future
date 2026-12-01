@@ -297,6 +297,38 @@ export const api = {
     applied_scholarships: [],
     saved_count: 0,
   }),
+  jobliftFlags: () =>
+    request<{ joblift_coming_soon: boolean; joblift_enabled: boolean }>(
+      "/joblift/flags/",
+    ),
+  jobliftEarlyAccess: (payload: {
+    name: string;
+    email: string;
+    country?: string;
+    preferred_language?: string;
+    intent: "job_seeker" | "employer" | "partner";
+    consent_communications: boolean;
+  }) =>
+    request<{ id: string }>("/joblift/early-access/", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  jobs: () =>
+    request<
+      Array<{
+        id: string;
+        title: string;
+        description: string;
+        business_name: string;
+        city: string;
+        country: string;
+        employment_type: string;
+        working_arrangement: string;
+        salary_min: string | null;
+        salary_max: string | null;
+        currency: string;
+      }>
+    >("/jobs/"),
 };
 
 export { API_BASE };

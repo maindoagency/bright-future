@@ -14,6 +14,8 @@ class Role(models.TextChoices):
     CONTENT_MANAGER = "content_manager", "Content Manager"
     SCHOLARSHIP_REVIEWER = "scholarship_reviewer", "Scholarship Reviewer"
     SUPPORT_AGENT = "support_agent", "Customer Support Agent"
+    JOB_SEEKER = "job_seeker", "Job Seeker"
+    EMPLOYER = "employer", "Small Business / Employer"
 
 
 class SupportedLanguage(models.TextChoices):

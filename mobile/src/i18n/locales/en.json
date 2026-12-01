@@ -10,7 +10,8 @@
     "home": "Home",
     "mentors": "Mentors",
     "scholarships": "Scholarships",
-    "progress": "Progress"
+    "progress": "Progress",
+    "joblift": "JobLift"
   },
   "onboard": {
     "title": "Build your learner profile",
@@ -39,5 +40,25 @@
     "pt": "Português",
     "es": "Español",
     "fr": "Français"
+  },
+  "joblift": {
+    "comingSoonTitle": "A brighter future starts with the right opportunity.",
+    "comingSoonBody": "Job seekers and small businesses rarely find each other in the same place. JobLift connects people and businesses through skills-based matching.",
+    "comingSoonBadge": "JobLift is on the way",
+    "forSeekersTitle": "For job seekers",
+    "earlyAccessTitle": "Join early access",
+    "name": "Name",
+    "email": "Email",
+    "country": "Country",
+    "intentSeeker": "Job Seeker",
+    "intentEmployer": "Employer",
+    "intentPartner": "Partner",
+    "join": "Join the waitlist",
+    "joining": "Joining…",
+    "joined": "You’re on the list. We’ll be in touch.",
+    "shareTitle": "Share JobLift",
+    "shareText": "Something exciting is coming! JobLift will connect job seekers with small businesses through skills-based matching. JobLift is on the way!",
+    "jobsTitle": "Browse roles",
+    "jobsIntro": "Published opportunities from verified small businesses."
   }
 }

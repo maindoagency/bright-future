@@ -8,5 +8,6 @@ export type MainTabParamList = {
   Dashboard: undefined;
   Mentors: undefined;
   Scholarships: undefined;
+  JobLift: undefined;
   Progress: undefined;
 };

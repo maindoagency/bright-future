@@ -103,3 +103,17 @@ export interface MetaData {
   interests: { value: Interest; label: string }[];
   grades: string[];
 }
+
+export interface JobListing {
+  id: string;
+  title: string;
+  description: string;
+  business_name: string;
+  city: string;
+  country: string;
+  employment_type: string;
+  working_arrangement: string;
+  salary_min: string | null;
+  salary_max: string | null;
+  currency: string;
+}

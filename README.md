@@ -78,6 +78,15 @@ BrightFuture is multilingual from day one — **English · Português · Españo
 
 ## Release status
 
-**Release 1 foundation is in progress:** auth, roles, scholarships, applications, mentorship requests, matching, admin KPIs, Next.js shell, mobile API v1 client, **four-language i18n foundation**.
+**Release 1 foundation is in progress:** auth, roles, scholarships, applications, mentorship requests, matching, admin KPIs, Next.js shell, mobile API v1 client, **four-language i18n foundation**, and **JobLift employment module foundation** (Coming Soon, early access, skills taxonomy, job listings API, matching engine, web/mobile entry).
 
-Later releases: AI mentoring, full dashboards per role, AWS production, store builds — see the roadmap. Do not treat unfinished modules as production-complete.
+```bash
+# After seed_r1, seed JobLift demo data:
+python3 manage.py seed_joblift
+```
+
+Feature flags (platform settings): `joblift_coming_soon` (default true), `joblift_enabled` (full marketplace).
+
+Later releases: AI mentoring, full JobLift dashboards/interviews, AWS production, store builds — see the roadmap. Do not treat unfinished modules as production-complete.
+
+Docs: [JobLift architecture](docs/architecture/joblift.md)
