@@ -24,8 +24,7 @@ export default function LoginPage() {
       localStorage.setItem("bf_access", result.tokens.access);
       localStorage.setItem("bf_refresh", result.tokens.refresh);
       localStorage.setItem("bf_role", result.user.primary_role);
-      const preferred = result.user.preferred_language || locale;
-      localStorage.setItem("bf_locale", preferred);
+      localStorage.setItem("bf_locale", result.user.preferred_language || locale);
       if (result.user.preferred_language && result.user.preferred_language !== locale) {
         await api.setLanguage(result.tokens.access, locale);
       }
@@ -46,50 +45,52 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <div className="mb-4 flex justify-end">
-        <LanguageSwitcher />
+    <div className="bf-page-shell flex min-h-[100svh] items-center justify-center py-24">
+      <div className="w-full max-w-md rounded-[1.5rem] border border-[var(--bf-border)] bg-white/90 p-8 shadow-[var(--bf-shadow)] backdrop-blur">
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--bf-teal-deep)]">
+            {t("loginTitle")}
+          </h1>
+          <LanguageSwitcher />
+        </div>
+        <p className="text-sm text-[var(--bf-muted)]">{t("loginHint")}</p>
+        <form onSubmit={onSubmit} className="mt-8 space-y-4">
+          <label className="block text-sm font-semibold">
+            {t("email")}
+            <input
+              className="mt-1.5 w-full rounded-xl border border-[var(--bf-border)] bg-[var(--bf-bg)] px-3.5 py-2.5 outline-none transition focus:border-[var(--bf-teal)]"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            {t("password")}
+            <input
+              className="mt-1.5 w-full rounded-xl border border-[var(--bf-border)] bg-[var(--bf-bg)] px-3.5 py-2.5 outline-none transition focus:border-[var(--bf-teal)]"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </label>
+          {error ? <p className="text-sm text-red-700">{error}</p> : null}
+          <button
+            type="submit"
+            disabled={loading}
+            className="bf-btn-primary w-full disabled:opacity-60"
+          >
+            {loading ? t("signingIn") : t("signIn")}
+          </button>
+        </form>
+        <p className="mt-5 text-sm text-[var(--bf-muted)]">
+          {t("noAccount")}{" "}
+          <Link href="/register" className="font-semibold text-[var(--bf-teal)]">
+            {t("registerLink")}
+          </Link>
+        </p>
       </div>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--bf-teal-deep)]">
-        {t("loginTitle")}
-      </h1>
-      <p className="mt-2 text-sm text-[var(--bf-muted)]">{t("loginHint")}</p>
-      <form onSubmit={onSubmit} className="mt-8 space-y-4">
-        <label className="block text-sm font-medium">
-          {t("email")}
-          <input
-            className="mt-1 w-full rounded-lg border border-[var(--bf-border)] bg-white px-3 py-2"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </label>
-        <label className="block text-sm font-medium">
-          {t("password")}
-          <input
-            className="mt-1 w-full rounded-lg border border-[var(--bf-border)] bg-white px-3 py-2"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </label>
-        {error ? <p className="text-sm text-red-700">{error}</p> : null}
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-lg bg-[var(--bf-teal)] py-2.5 font-semibold text-white hover:bg-teal-900 disabled:opacity-60"
-        >
-          {loading ? t("signingIn") : t("signIn")}
-        </button>
-      </form>
-      <p className="mt-4 text-sm text-[var(--bf-muted)]">
-        {t("noAccount")}{" "}
-        <Link href="/register" className="font-semibold text-[var(--bf-teal)]">
-          {t("registerLink")}
-        </Link>
-      </p>
     </div>
   );
 }

@@ -60,17 +60,17 @@ export default function LearnerDashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="bf-page-shell pb-16 pt-28 sm:pt-32">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-[var(--bf-amber)]">{t("eyebrow")}</p>
-          <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--bf-teal-deep)]">
+          <p className="text-sm font-semibold text-[var(--bf-gold)]">{t("eyebrow")}</p>
+          <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--bf-teal-deep)] sm:text-4xl">
             {t("welcome", { name: user.first_name || user.full_name })}
           </h1>
         </div>
         <LanguageSwitcher />
       </div>
-      <p className="mt-2 text-[var(--bf-muted)]">{t("intro")}</p>
+      <p className="mt-3 max-w-2xl text-[var(--bf-muted)]">{t("intro")}</p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
         <section>

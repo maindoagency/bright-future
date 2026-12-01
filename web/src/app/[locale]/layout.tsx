@@ -55,7 +55,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="min-h-full flex flex-col antialiased">
         <NextIntlClientProvider messages={messages}>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pt-0">{children}</main>
           <SiteFooter />
         </NextIntlClientProvider>
       </body>

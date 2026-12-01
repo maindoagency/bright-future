@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { PageIntro } from "@/components/page-intro";
 import { Link } from "@/i18n/navigation";
 import { api, type MentorPublic } from "@/lib/api";
 
@@ -24,27 +25,34 @@ export default function MentorsPage() {
   }, [locale, t]);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--bf-teal-deep)]">
-        {t("title")}
-      </h1>
-      <p className="mt-2 text-[var(--bf-muted)]">{t("intro")}</p>
-      {loading ? <p className="mt-8 text-sm text-[var(--bf-muted)]">{t("loading")}</p> : null}
-      {error ? <p className="mt-8 text-sm text-red-700">{error}</p> : null}
-      <ul className="mt-8 divide-y divide-[var(--bf-border)]">
+    <PageIntro title={t("title")} description={t("intro")}>
+      {loading ? (
+        <p className="text-sm text-[var(--bf-muted)]">{t("loading")}</p>
+      ) : null}
+      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+
+      <ul className="divide-y divide-[var(--bf-border)] border-y border-[var(--bf-border)]">
         {items.map((m) => (
-          <li key={m.id} className="py-5">
-            <h2 className="text-lg font-semibold">{m.name}</h2>
-            <p className="text-sm text-[var(--bf-muted)]">
-              {m.title} · {m.organisation_name} · {m.location}
+          <li key={m.id} className="py-7">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--bf-ink)]">
+              {m.name}
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[var(--bf-muted)]">
+              {[m.title, m.organisation_name, m.location].filter(Boolean).join(" · ")}
             </p>
-            <p className="mt-2 text-sm leading-relaxed">{m.bio}</p>
+            <p className="mt-3 max-w-2xl text-[0.98rem] leading-relaxed text-[var(--bf-muted)]">
+              {m.bio}
+            </p>
           </li>
         ))}
       </ul>
-      <Link href="/register" className="mt-8 inline-block font-semibold text-[var(--bf-teal)]">
+
+      <Link
+        href="/register"
+        className="mt-10 inline-flex font-semibold text-[var(--bf-teal)] hover:text-[var(--bf-teal-deep)]"
+      >
         {t("cta")}
       </Link>
-    </div>
+    </PageIntro>
   );
 }

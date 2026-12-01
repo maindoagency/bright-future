@@ -38,7 +38,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       <span className="sr-only">{t("label")}</span>
       <select
         aria-label={t("label")}
-        className="rounded-md border border-[var(--bf-border)] bg-white/90 px-2 py-1 text-[var(--bf-ink)]"
+        className="cursor-pointer rounded-full border border-[var(--bf-border)] bg-white/80 px-3 py-1.5 text-[0.8rem] font-medium text-[var(--bf-ink)] outline-none transition hover:border-[var(--bf-teal)]"
         value={locale}
         onChange={(e) => onChange(e.target.value as AppLocale)}
       >

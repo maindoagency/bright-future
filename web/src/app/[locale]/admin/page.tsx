@@ -58,9 +58,9 @@ export default function AdminPage() {
   }, [t]);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div className="bf-page-shell pb-16 pt-28 sm:pt-32">
       <div className="flex items-start justify-between gap-4">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--bf-teal-deep)]">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--bf-teal-deep)] sm:text-4xl">
           {t("adminTitle")}
         </h1>
         <LanguageSwitcher />
