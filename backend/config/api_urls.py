@@ -2,6 +2,8 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from apps.accounts.views import (
+    GoogleAuthView,
+    GoogleConfigView,
     LanguagesView,
     LoginView,
     LogoutView,
@@ -28,7 +30,10 @@ from apps.mentorships.views import (
     MentorshipRequestRejectView,
 )
 from apps.platform_admin.views import (
+    PlatformApproveUserView,
     PlatformDashboardView,
+    PlatformPendingUsersView,
+    PlatformRejectUserView,
     PlatformUserListView,
     TranslationCompletenessView,
 )
@@ -72,6 +77,8 @@ urlpatterns = [
     path("health/", health, name="health"),
     path("auth/register/", RegisterView.as_view()),
     path("auth/login/", LoginView.as_view()),
+    path("auth/google/", GoogleAuthView.as_view()),
+    path("auth/google/config/", GoogleConfigView.as_view()),
     path("auth/refresh/", TokenRefreshView.as_view()),
     path("auth/logout/", LogoutView.as_view()),
     path("auth/me/", MeView.as_view()),
@@ -110,6 +117,15 @@ urlpatterns = [
     path("mentorships/", MentorshipListView.as_view()),
     path("platform-admin/dashboard/", PlatformDashboardView.as_view()),
     path("platform-admin/users/", PlatformUserListView.as_view()),
+    path("platform-admin/users/pending/", PlatformPendingUsersView.as_view()),
+    path(
+        "platform-admin/users/<uuid:user_id>/approve/",
+        PlatformApproveUserView.as_view(),
+    ),
+    path(
+        "platform-admin/users/<uuid:user_id>/reject/",
+        PlatformRejectUserView.as_view(),
+    ),
     path(
         "platform-admin/translations/completeness/",
         TranslationCompletenessView.as_view(),

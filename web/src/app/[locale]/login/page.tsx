@@ -2,9 +2,10 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useState } from "react";
+import { GoogleAuthButton } from "@/components/google-auth-button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useRouter } from "@/i18n/navigation";
-import { api } from "@/lib/api";
+import { api, type AuthResult } from "@/lib/api";
 import { setAuthSession } from "@/lib/auth-storage";
 
 export default function LoginPage() {
@@ -14,34 +15,52 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [pending, setPending] = useState("");
   const [loading, setLoading] = useState(false);
+
+  function routeAfterAuth(result: AuthResult) {
+    if (!result.tokens) {
+      setPending(result.detail || t("pendingApproval"));
+      return;
+    }
+    setAuthSession({
+      access: result.tokens.access,
+      refresh: result.tokens.refresh,
+      role: result.user.primary_role,
+      locale: result.user.preferred_language || locale,
+    });
+    if (result.user.primary_role === "platform_super_admin") {
+      router.push("/admin");
+    } else if (result.user.primary_role === "mentor") {
+      router.push("/mentor");
+    } else if (result.user.primary_role === "scholarship_provider") {
+      router.push("/provider");
+    } else {
+      router.push("/dashboard");
+    }
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setPending("");
     try {
       const result = await api.login(email, password);
-      setAuthSession({
-        access: result.tokens.access,
-        refresh: result.tokens.refresh,
-        role: result.user.primary_role,
-        locale: result.user.preferred_language || locale,
-      });
-      if (result.user.preferred_language && result.user.preferred_language !== locale) {
+      if (result.user.preferred_language && result.user.preferred_language !== locale && result.tokens) {
         await api.setLanguage(result.tokens.access, locale);
       }
-      if (result.user.primary_role === "platform_super_admin") {
-        router.push("/admin");
-      } else if (result.user.primary_role === "mentor") {
-        router.push("/mentor");
-      } else if (result.user.primary_role === "scholarship_provider") {
-        router.push("/provider");
-      } else {
-        router.push("/dashboard");
-      }
+      routeAfterAuth(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      const payload =
+        err && typeof err === "object" && "payload" in err
+          ? (err as { payload?: { detail?: string; approval_status?: string } }).payload
+          : undefined;
+      if (payload?.approval_status === "pending") {
+        setPending(payload.detail || t("pendingApproval"));
+      } else {
+        setError(err instanceof Error ? err.message : "Login failed");
+      }
     } finally {
       setLoading(false);
     }
@@ -83,6 +102,7 @@ export default function LoginPage() {
             />
           </label>
           {error ? <p className="text-sm text-red-700">{error}</p> : null}
+          {pending ? <p className="text-sm text-amber-800">{pending}</p> : null}
           <button
             type="submit"
             disabled={loading}
@@ -91,6 +111,14 @@ export default function LoginPage() {
             {loading ? t("signingIn") : t("signIn")}
           </button>
         </form>
+        <div className="mt-6">
+          <GoogleAuthButton
+            mode="login"
+            onSuccess={routeAfterAuth}
+            onPending={setPending}
+            onError={setError}
+          />
+        </div>
         <p className="mt-5 text-sm text-[var(--bf-muted)]">
           {t("noAccount")}{" "}
           <Link href="/register" className="font-semibold text-[var(--bf-teal)]">

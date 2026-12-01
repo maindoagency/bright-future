@@ -60,5 +60,20 @@
     "shareText": "¡Algo emocionante se acerca! JobLift conectará candidatos con pequeños negocios mediante coincidencia por habilidades.",
     "jobsTitle": "Explorar empleos",
     "jobsIntro": "Oportunidades publicadas por pequeños negocios verificados."
+  },
+  "auth": {
+    "loginTitle": "Iniciar sesión",
+    "registerTitle": "Crear cuenta",
+    "loginHint": "Usa Google o tu cuenta BrightFuture.",
+    "email": "Correo",
+    "password": "Contraseña",
+    "signIn": "Iniciar sesión",
+    "createAccount": "Crear cuenta",
+    "continueWithGoogle": "Continuar con Google",
+    "googleWorking": "Conectando…",
+    "googleFailed": "Error con Google",
+    "pendingApproval": "Tu cuenta está pendiente de aprobación. Recibirás un correo cuando sea aprobada.",
+    "noAccount": "¿Necesitas cuenta? Regístrate",
+    "haveAccount": "¿Ya tienes cuenta? Inicia sesión"
   }
 }

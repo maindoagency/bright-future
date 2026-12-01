@@ -9,3 +9,4 @@ redis>=5.0
 celery>=5.3
 python-dotenv>=1.0
 Pillow>=10.0
+google-auth>=2.0

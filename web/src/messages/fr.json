@@ -67,7 +67,21 @@
     "creating": "Création…",
     "createAccount": "Créer un compte",
     "haveAccount": "Déjà inscrit ?",
-    "language": "Langue préférée"
+    "language": "Langue préférée",
+    "orContinueWith": "Ou continuer avec",
+    "continueWithGoogle": "Continuer avec Google",
+    "googleLoading": "Vérification de la connexion Google…",
+    "googleWorking": "Connexion à Google…",
+    "googleFailed": "Échec de la connexion Google",
+    "pendingApproval": "Votre compte est en attente d’approbation par un administrateur. Vous recevrez un e-mail une fois approuvé.",
+    "pendingTitle": "Merci — votre compte attend une approbation",
+    "pendingApprovals": "Approbations de compte en attente",
+    "pendingApprovalsHint": "Approuvez les inscriptions Google et e-mail légitimes. L’approbation envoie un e-mail à l’utilisateur.",
+    "noPending": "Aucun compte en attente d’approbation.",
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "approvedToast": "Compte approuvé. E-mail d’approbation envoyé.",
+    "rejectedToast": "Compte rejeté. E-mail de notification envoyé."
   },
   "scholarships": {
     "title": "Trouver des bourses",

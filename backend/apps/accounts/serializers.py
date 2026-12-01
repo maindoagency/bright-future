@@ -1,11 +1,15 @@
 from django.contrib.auth import authenticate
 from django.db import transaction
-from rest_framework import serializers
+from rest_framework import serializers  # noqa: I001
 
-from apps.accounts.models import Role, RoleAssignment, SupportedLanguage, User
-from apps.learners.models import LearnerProfile
-from apps.mentors.models import MentorProfile
-from apps.providers.models import Organisation, OrganisationMembership
+from apps.accounts.models import (
+    ApprovalStatus,
+    AuthProvider,
+    Role,
+    SupportedLanguage,
+    User,
+)
+from apps.accounts.services import attach_role_profile
 
 
 class RegisterSerializer(serializers.Serializer):
@@ -46,22 +50,14 @@ class RegisterSerializer(serializers.Serializer):
             primary_role=role,
             preferred_language=preferred_language,
             locale=preferred_language,
+            auth_provider=AuthProvider.PASSWORD,
+            approval_status=ApprovalStatus.PENDING,
         )
-        org = None
-        if role == Role.SCHOLARSHIP_PROVIDER:
-            name = validated_data.get("organisation_name") or f"{user.email} Organisation"
-            org = Organisation.objects.create(name=name, created_by=user)
-            OrganisationMembership.objects.create(
-                organisation=org, user=user, is_admin=True
-            )
-        RoleAssignment.objects.create(user=user, role=role, organisation=org)
-        if role == Role.LEARNER:
-            LearnerProfile.objects.create(
-                user=user,
-                display_name=user.full_name,
-            )
-        if role == Role.MENTOR:
-            MentorProfile.objects.create(user=user)
+        attach_role_profile(
+            user,
+            role,
+            organisation_name=validated_data.get("organisation_name") or "",
+        )
         return user
 
 
@@ -83,6 +79,8 @@ class UserSerializer(serializers.ModelSerializer):
             "locale",
             "preferred_language",
             "email_verified",
+            "auth_provider",
+            "approval_status",
             "created_at",
         ]
 

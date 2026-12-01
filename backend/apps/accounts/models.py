@@ -25,13 +25,27 @@ class SupportedLanguage(models.TextChoices):
     FRENCH = "fr", "Français"
 
 
+class ApprovalStatus(models.TextChoices):
+    PENDING = "pending", "Pending approval"
+    APPROVED = "approved", "Approved"
+    REJECTED = "rejected", "Rejected"
+
+
+class AuthProvider(models.TextChoices):
+    PASSWORD = "password", "Email and password"
+    GOOGLE = "google", "Google"
+
+
 class UserManager(BaseUserManager):
     def create_user(self, email: str, password: str | None = None, **extra):
         if not email:
             raise ValueError("Email is required")
         email = self.normalize_email(email)
         user = self.model(email=email, **extra)
-        user.set_password(password)
+        if password:
+            user.set_password(password)
+        else:
+            user.set_unusable_password()
         user.save(using=self._db)
         return user
 
@@ -40,6 +54,7 @@ class UserManager(BaseUserManager):
         extra.setdefault("is_superuser", True)
         extra.setdefault("primary_role", Role.PLATFORM_SUPER_ADMIN)
         extra.setdefault("email_verified", True)
+        extra.setdefault("approval_status", ApprovalStatus.APPROVED)
         return self.create_user(email, password, **extra)
 
 
@@ -62,6 +77,25 @@ class User(AbstractBaseUser, PermissionsMixin):
         help_text="UI, notifications and AI response preference",
     )
     email_verified = models.BooleanField(default=False)
+    auth_provider = models.CharField(
+        max_length=32, choices=AuthProvider.choices, default=AuthProvider.PASSWORD
+    )
+    google_sub = models.CharField(max_length=255, blank=True, db_index=True)
+    approval_status = models.CharField(
+        max_length=32,
+        choices=ApprovalStatus.choices,
+        default=ApprovalStatus.PENDING,
+        db_index=True,
+    )
+    approved_at = models.DateTimeField(null=True, blank=True)
+    approved_by = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="approved_users",
+    )
+    approval_note = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     suspended_at = models.DateTimeField(null=True, blank=True)

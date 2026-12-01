@@ -67,7 +67,21 @@
     "creating": "A criar…",
     "createAccount": "Criar conta",
     "haveAccount": "Já tem conta?",
-    "language": "Idioma preferido"
+    "language": "Idioma preferido",
+    "orContinueWith": "Ou continuar com",
+    "continueWithGoogle": "Continuar com o Google",
+    "googleLoading": "A verificar início de sessão Google…",
+    "googleWorking": "A ligar ao Google…",
+    "googleFailed": "Falha no início de sessão Google",
+    "pendingApproval": "A sua conta está pendente de aprovação do administrador. Receberá um email quando for aprovada.",
+    "pendingTitle": "Obrigado — a sua conta aguarda aprovação",
+    "pendingApprovals": "Aprovações de conta pendentes",
+    "pendingApprovalsHint": "Aprove registos legítimos por Google e email. A aprovação envia um email ao utilizador.",
+    "noPending": "Nenhuma conta a aguardar aprovação.",
+    "approve": "Aprovar",
+    "reject": "Rejeitar",
+    "approvedToast": "Conta aprovada. Email de aprovação enviado.",
+    "rejectedToast": "Conta rejeitada. Email de notificação enviado."
   },
   "scholarships": {
     "title": "Encontrar bolsas",

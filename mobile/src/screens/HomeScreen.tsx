@@ -34,13 +34,18 @@ export function HomeScreen({ navigation }: Props) {
           <Text style={styles.support}>{t("home.subtitle")}</Text>
           <View style={styles.actions}>
             <PrimaryButton
-              label={t("getMatched")}
+              label={t("auth.signIn")}
               tone="amber"
+              onPress={() => navigation.navigate("Auth")}
+            />
+            <PrimaryButton
+              label={t("getMatched")}
+              tone="light"
               onPress={() => navigation.navigate("Onboard")}
             />
             <PrimaryButton
               label={t("dashboard.title")}
-              tone="light"
+              tone="ghost"
               onPress={() => navigation.navigate("Main")}
             />
           </View>

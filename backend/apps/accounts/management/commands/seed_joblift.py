@@ -43,6 +43,7 @@ class Command(BaseCommand):
                 "last_name": "Mokoena",
                 "primary_role": Role.EMPLOYER,
                 "email_verified": True,
+                "approval_status": "approved",
                 "country": "ZA",
             },
         )
@@ -76,6 +77,7 @@ class Command(BaseCommand):
                 "last_name": "Dlamini",
                 "primary_role": Role.JOB_SEEKER,
                 "email_verified": True,
+                "approval_status": "approved",
                 "country": "ZA",
             },
         )

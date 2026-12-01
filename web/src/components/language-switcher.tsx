@@ -5,8 +5,15 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getAccessToken, setPreferredLocale } from "@/lib/auth-storage";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8765";
+function apiBase(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "");
+  }
+  if (typeof window !== "undefined") {
+    return `${window.location.origin}/api/bf`;
+  }
+  return "http://127.0.0.1:8765";
+}
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const t = useTranslations("language");
@@ -19,7 +26,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
     const token = getAccessToken();
     if (token) {
       try {
-        await fetch(`${API_BASE}/api/v1/accounts/me/language/`, {
+        await fetch(`${apiBase()}/api/v1/accounts/me/language/`, {
           method: "PATCH",
           headers: {
             Authorization: `Bearer ${token}`,

@@ -35,7 +35,11 @@
       "backgroundColor": "#f3f7f5",
       "description": "Match with mentors, discover scholarships, and track your progress worldwide."
     },
-    "plugins": ["expo-status-bar", "expo-localization"],
+    "plugins": [
+      "expo-status-bar",
+      "expo-localization",
+      "expo-web-browser"
+    ],
     "extra": {
       "eas": {
         "projectId": "brightfuture-local"

@@ -1,5 +1,14 @@
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8765";
+import type { AppLocale } from "@/i18n/routing";
+
+function resolveApiBase(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "");
+  }
+  if (typeof window !== "undefined") {
+    return `${window.location.origin}/api/bf`;
+  }
+  return "http://127.0.0.1:8765";
+}
 
 export type ApiError = { detail: string };
 
@@ -19,6 +28,7 @@ async function request<T>(
 
   const separator = path.includes("?") ? "&" : "?";
   const localizedPath = lang ? `${path}${separator}lang=${encodeURIComponent(lang)}` : path;
+  const API_BASE = resolveApiBase();
 
   const res = await fetch(`${API_BASE}/api/v1${localizedPath}`, {
     ...options,
@@ -30,7 +40,13 @@ async function request<T>(
       data && typeof data === "object" && "detail" in data
         ? String((data as ApiError).detail)
         : `Request failed (${res.status})`;
-    throw new Error(detail);
+    const err = new Error(detail) as Error & {
+      status?: number;
+      payload?: unknown;
+    };
+    err.status = res.status;
+    err.payload = data;
+    throw err;
   }
   return data as T;
 }
@@ -42,16 +58,30 @@ export const api = {
       default: string;
       languages: { code: string; native_name: string }[];
     }>("/auth/languages/"),
+  googleConfig: () =>
+    request<{ enabled: boolean; client_id: string; mock_allowed: boolean }>(
+      "/auth/google/config/",
+    ),
+  googleAuth: (payload: {
+    id_token: string;
+    role?: RegisterPayload["role"];
+    preferred_language?: AppLocale;
+    organisation_name?: string;
+  }) =>
+    request<AuthResult>("/auth/google/", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   scholarships: (lang?: string) =>
     request<Scholarship[]>("/scholarships/", {}, null, lang),
   mentors: (lang?: string) => request<MentorPublic[]>("/mentors/", {}, null, lang),
   login: (email: string, password: string) =>
-    request<{ user: AuthUser; tokens: Tokens }>("/auth/login/", {
+    request<AuthResult>("/auth/login/", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     }),
   register: (payload: RegisterPayload) =>
-    request<{ user: AuthUser; tokens: Tokens }>("/auth/register/", {
+    request<AuthResult>("/auth/register/", {
       method: "POST",
       body: JSON.stringify(payload),
     }),
@@ -83,6 +113,20 @@ export const api = {
     request<MatchedJob[]>("/jobs/matches/", {}, token, lang),
   activateJobSeeker: (token: string) =>
     request<{ id: string }>("/jobseekers/activate/", { method: "POST" }, token),
+  pendingUsers: (token: string) =>
+    request<AdminUser[]>("/platform-admin/users/pending/", {}, token),
+  approveUser: (token: string, userId: string, note = "") =>
+    request<AdminUser>(
+      `/platform-admin/users/${userId}/approve/`,
+      { method: "POST", body: JSON.stringify({ note }) },
+      token,
+    ),
+  rejectUser: (token: string, userId: string, note = "") =>
+    request<AdminUser>(
+      `/platform-admin/users/${userId}/reject/`,
+      { method: "POST", body: JSON.stringify({ note }) },
+      token,
+    ),
 };
 
 export type EarlyAccessPayload = {
@@ -127,6 +171,17 @@ export type AuthUser = {
   primary_role: string;
   roles: string[];
   preferred_language?: string;
+  approval_status?: "pending" | "approved" | "rejected";
+  auth_provider?: string;
+  email_verified?: boolean;
+};
+
+export type AuthResult = {
+  user: AuthUser;
+  tokens: Tokens | null;
+  detail?: string;
+  approval_status?: string;
+  created?: boolean;
 };
 
 export type RegisterPayload = {
@@ -171,4 +226,18 @@ export type MatchedMentor = MentorPublic & {
   reasons: string[];
 };
 
-export { API_BASE };
+export type AdminUser = {
+  id: string;
+  email: string;
+  name: string;
+  primary_role: string;
+  preferred_language: string;
+  auth_provider: string;
+  approval_status: string;
+  email_verified: boolean;
+  is_active: boolean;
+  created_at: string;
+};
+
+export { resolveApiBase as getApiBase };
+export const API_BASE = resolveApiBase();

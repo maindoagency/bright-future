@@ -67,7 +67,21 @@
     "creating": "Creando…",
     "createAccount": "Crear cuenta",
     "haveAccount": "¿Ya tienes cuenta?",
-    "language": "Idioma preferido"
+    "language": "Idioma preferido",
+    "orContinueWith": "O continuar con",
+    "continueWithGoogle": "Continuar con Google",
+    "googleLoading": "Comprobando inicio de sesión con Google…",
+    "googleWorking": "Conectando con Google…",
+    "googleFailed": "Error al iniciar sesión con Google",
+    "pendingApproval": "Tu cuenta está pendiente de aprobación del administrador. Recibirás un correo cuando sea aprobada.",
+    "pendingTitle": "Gracias — tu cuenta espera aprobación",
+    "pendingApprovals": "Aprobaciones de cuenta pendientes",
+    "pendingApprovalsHint": "Aprueba registros legítimos de Google y correo. La aprobación envía un email al usuario.",
+    "noPending": "No hay cuentas esperando aprobación.",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "approvedToast": "Cuenta aprobada. Correo de aprobación enviado.",
+    "rejectedToast": "Cuenta rechazada. Correo de notificación enviado."
   },
   "scholarships": {
     "title": "Buscar becas",

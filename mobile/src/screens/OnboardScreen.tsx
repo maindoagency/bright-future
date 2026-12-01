@@ -44,8 +44,9 @@ export function OnboardScreen({ navigation }: Props) {
       try {
         learner = await api.getLearner();
       } catch {
-        await api.login("learner@brightfuture.local", "Learner123!");
-        learner = await api.getLearner();
+        setError("Please sign in before creating your learner profile.");
+        setLoading(false);
+        return;
       }
       const metaData = await api.meta();
       setMeta(metaData);

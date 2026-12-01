@@ -77,15 +77,77 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 /** Release-1 API surface used by the Expo app. */
 export const api = {
   health: () => request<{ status: string }>("/health/"),
+  googleConfig: () =>
+    request<{ enabled: boolean; client_id: string; mock_allowed: boolean }>(
+      "/auth/google/config/",
+    ),
   login: async (email: string, password: string) => {
     const result = await request<{
-      user: { email: string; first_name: string; primary_role: string };
-      tokens: { access: string; refresh: string };
+      user: {
+        email: string;
+        first_name: string;
+        primary_role: string;
+        approval_status?: string;
+      };
+      tokens: { access: string; refresh: string } | null;
+      detail?: string;
+      approval_status?: string;
     }>("/auth/login/", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
-    await setTokens(result.tokens.access, result.tokens.refresh);
+    if (result.tokens) {
+      await setTokens(result.tokens.access, result.tokens.refresh);
+    }
+    return result;
+  },
+  register: async (payload: {
+    email: string;
+    password: string;
+    first_name?: string;
+    role?: string;
+    preferred_language?: string;
+  }) => {
+    const result = await request<{
+      user: {
+        email: string;
+        first_name: string;
+        primary_role: string;
+        approval_status?: string;
+      };
+      tokens: { access: string; refresh: string } | null;
+      detail?: string;
+    }>("/auth/register/", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (result.tokens) {
+      await setTokens(result.tokens.access, result.tokens.refresh);
+    }
+    return result;
+  },
+  googleAuth: async (payload: {
+    id_token: string;
+    role?: string;
+    preferred_language?: string;
+  }) => {
+    const result = await request<{
+      user: {
+        email: string;
+        first_name: string;
+        primary_role: string;
+        approval_status?: string;
+      };
+      tokens: { access: string; refresh: string } | null;
+      detail?: string;
+      created?: boolean;
+    }>("/auth/google/", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (result.tokens) {
+      await setTokens(result.tokens.access, result.tokens.refresh);
+    }
     return result;
   },
   meta: async (): Promise<MetaData> => ({

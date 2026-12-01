@@ -104,7 +104,21 @@
     "creating": "Creating…",
     "createAccount": "Create account",
     "haveAccount": "Already registered?",
-    "language": "Preferred language"
+    "language": "Preferred language",
+    "orContinueWith": "Or continue with",
+    "continueWithGoogle": "Continue with Google",
+    "googleLoading": "Checking Google sign-in…",
+    "googleWorking": "Connecting to Google…",
+    "googleFailed": "Google sign-in failed",
+    "pendingApproval": "Your account is pending platform administrator approval. You will receive an email when it is approved.",
+    "pendingTitle": "Thanks — your account is awaiting approval",
+    "pendingApprovals": "Pending account approvals",
+    "pendingApprovalsHint": "Approve legitimate Google and email registrations. Approval sends an email to the user.",
+    "noPending": "No accounts waiting for approval.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approvedToast": "Account approved. Approval email sent.",
+    "rejectedToast": "Account rejected. Notification email sent."
   },
   "scholarships": {
     "title": "Find scholarships",

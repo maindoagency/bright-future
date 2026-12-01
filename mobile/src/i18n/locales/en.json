@@ -60,5 +60,20 @@
     "shareText": "Something exciting is coming! JobLift will connect job seekers with small businesses through skills-based matching. JobLift is on the way!",
     "jobsTitle": "Browse roles",
     "jobsIntro": "Published opportunities from verified small businesses."
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "loginHint": "Use Google or your BrightFuture email account.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "continueWithGoogle": "Continue with Google",
+    "googleWorking": "Connecting…",
+    "googleFailed": "Google sign-in failed",
+    "pendingApproval": "Your account is pending administrator approval. You will get an email when approved.",
+    "noAccount": "Need an account? Register",
+    "haveAccount": "Already registered? Sign in"
   }
 }

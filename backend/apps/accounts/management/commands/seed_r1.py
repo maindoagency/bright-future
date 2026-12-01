@@ -30,11 +30,13 @@ class Command(BaseCommand):
                 "is_staff": True,
                 "is_superuser": True,
                 "email_verified": True,
+                "approval_status": "approved",
             },
         )
-        if not admin.has_usable_password():
-            admin.set_password("ChangeMeAdmin123!")
-            admin.save()
+        admin.set_password("ChangeMeAdmin123!")
+        admin.approval_status = "approved"
+        admin.email_verified = True
+        admin.save()
         RoleAssignment.objects.get_or_create(
             user=admin, role=Role.PLATFORM_SUPER_ADMIN, organisation=None, institution=None
         )
@@ -47,6 +49,7 @@ class Command(BaseCommand):
                 "primary_role": Role.LEARNER,
                 "country": "ZA",
                 "email_verified": True,
+                "approval_status": "approved",
             },
         )
         if created or not learner_user.has_usable_password():
@@ -120,6 +123,7 @@ class Command(BaseCommand):
                     "primary_role": Role.MENTOR,
                     "country": "ZA",
                     "email_verified": True,
+                "approval_status": "approved",
                 },
             )
             if created or not user.has_usable_password():
@@ -161,6 +165,7 @@ class Command(BaseCommand):
                 "last_name": "Provider",
                 "primary_role": Role.SCHOLARSHIP_PROVIDER,
                 "email_verified": True,
+                "approval_status": "approved",
             },
         )
         if created or not provider_user.has_usable_password():
@@ -303,4 +308,17 @@ class Command(BaseCommand):
         self.stdout.write("admin@brightfuture.local / ChangeMeAdmin123!")
         self.stdout.write("learner@brightfuture.local / Learner123!")
         self.stdout.write("provider@brightfuture.local / Provider123!")
+        
+        # Ensure demo accounts remain usable after auth approval rollout
+        User.objects.filter(
+            email__in=[
+                "admin@brightfuture.local",
+                "learner@brightfuture.local",
+                "provider@brightfuture.local",
+                "thandiwe@brightfuture.local",
+                "samuel@brightfuture.local",
+                "neo@brightfuture.local",
+            ]
+        ).update(approval_status="approved", email_verified=True)
+
         self.stdout.write("mentor emails / Mentor123!")

@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { WebShell } from "./src/components/WebShell";
 import i18n, { loadStoredLanguage } from "./src/i18n";
 import type { MainTabParamList, RootStackParamList } from "./src/navigation";
+import { AuthScreen } from "./src/screens/AuthScreen";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { HomeScreen } from "./src/screens/HomeScreen";
 import { JobLiftScreen } from "./src/screens/JobLiftScreen";
@@ -139,6 +140,11 @@ function RootNavigator() {
           name="Home"
           component={HomeScreen}
           options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Auth"
+          component={AuthScreen}
+          options={{ title: t("auth.loginTitle") }}
         />
         <Stack.Screen
           name="Onboard"

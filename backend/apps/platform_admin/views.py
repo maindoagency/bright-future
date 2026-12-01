@@ -1,8 +1,9 @@
-from rest_framework import permissions
+from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.accounts.models import Role, User
+from apps.accounts.models import ApprovalStatus, Role, User
+from apps.accounts.services import approve_user, reject_user
 from apps.applications.models import ScholarshipApplication
 from apps.mentorships.models import Mentorship, MentorshipRequest
 from apps.providers.models import Organisation
@@ -22,6 +23,23 @@ class IsPlatformAdmin(permissions.BasePermission):
         )
 
 
+def serialize_admin_user(u: User) -> dict:
+    return {
+        "id": str(u.id),
+        "email": u.email,
+        "name": u.full_name,
+        "primary_role": u.primary_role,
+        "preferred_language": u.preferred_language,
+        "auth_provider": u.auth_provider,
+        "approval_status": u.approval_status,
+        "email_verified": u.email_verified,
+        "is_active": u.is_active,
+        "suspended_at": u.suspended_at,
+        "created_at": u.created_at,
+        "approved_at": u.approved_at,
+    }
+
+
 class PlatformDashboardView(APIView):
     permission_classes = [IsPlatformAdmin]
 
@@ -29,6 +47,9 @@ class PlatformDashboardView(APIView):
         return Response(
             {
                 "users_total": User.objects.count(),
+                "pending_approvals": User.objects.filter(
+                    approval_status=ApprovalStatus.PENDING
+                ).count(),
                 "learners": User.objects.filter(primary_role=Role.LEARNER).count(),
                 "mentors": User.objects.filter(primary_role=Role.MENTOR).count(),
                 "organisations": Organisation.objects.count(),
@@ -46,21 +67,50 @@ class PlatformUserListView(APIView):
     permission_classes = [IsPlatformAdmin]
 
     def get(self, request):
-        users = User.objects.all().order_by("-created_at")[:100]
-        return Response(
-            [
-                {
-                    "id": u.id,
-                    "email": u.email,
-                    "name": u.full_name,
-                    "primary_role": u.primary_role,
-                    "preferred_language": u.preferred_language,
-                    "is_active": u.is_active,
-                    "suspended_at": u.suspended_at,
-                }
-                for u in users
-            ]
+        qs = User.objects.all().order_by("-created_at")
+        status_filter = request.query_params.get("approval_status")
+        if status_filter:
+            qs = qs.filter(approval_status=status_filter)
+        users = qs[:100]
+        return Response([serialize_admin_user(u) for u in users])
+
+
+class PlatformPendingUsersView(APIView):
+    permission_classes = [IsPlatformAdmin]
+
+    def get(self, request):
+        users = User.objects.filter(approval_status=ApprovalStatus.PENDING).order_by(
+            "created_at"
         )
+        return Response([serialize_admin_user(u) for u in users])
+
+
+class PlatformApproveUserView(APIView):
+    permission_classes = [IsPlatformAdmin]
+
+    def post(self, request, user_id):
+        try:
+            target = User.objects.get(pk=user_id)
+        except User.DoesNotExist:
+            return Response({"detail": "User not found."}, status=status.HTTP_404_NOT_FOUND)
+        if target.approval_status == ApprovalStatus.APPROVED:
+            return Response(serialize_admin_user(target))
+        note = (request.data.get("note") or "").strip()
+        approve_user(target, request.user, note=note)
+        return Response(serialize_admin_user(target))
+
+
+class PlatformRejectUserView(APIView):
+    permission_classes = [IsPlatformAdmin]
+
+    def post(self, request, user_id):
+        try:
+            target = User.objects.get(pk=user_id)
+        except User.DoesNotExist:
+            return Response({"detail": "User not found."}, status=status.HTTP_404_NOT_FOUND)
+        note = (request.data.get("note") or "").strip()
+        reject_user(target, request.user, note=note)
+        return Response(serialize_admin_user(target))
 
 
 class TranslationCompletenessView(APIView):

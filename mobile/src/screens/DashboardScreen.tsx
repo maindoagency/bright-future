@@ -38,8 +38,9 @@ export function DashboardScreen() {
       try {
         learner = await api.getLearner();
       } catch {
-        await api.login("learner@brightfuture.local", "Learner123!");
-        learner = await api.getLearner();
+        setData(null);
+        setError("auth");
+        return;
       }
       if (!learner.onboarded) {
         setData(null);
@@ -64,6 +65,18 @@ export function DashboardScreen() {
   );
 
   if (loading) return <LoadingState label="Loading your hub…" />;
+  if (error === "auth") {
+    return (
+      <View style={styles.center}>
+        <Title>Sign in required</Title>
+        <Subtitle>Use Google or email to access your BrightFuture hub.</Subtitle>
+        <PrimaryButton
+          label="Sign in"
+          onPress={() => navigation.navigate("Auth")}
+        />
+      </View>
+    );
+  }
   if (error === "onboard") {
     return (
       <View style={styles.center}>

@@ -60,5 +60,20 @@
     "shareText": "Quelque chose d’excitant arrive ! JobLift connectera candidats et petites entreprises grâce au matching par compétences.",
     "jobsTitle": "Parcourir les offres",
     "jobsIntro": "Opportunités publiées par des petites entreprises vérifiées."
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "registerTitle": "Créer un compte",
+    "loginHint": "Utilisez Google ou votre compte BrightFuture.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "createAccount": "Créer un compte",
+    "continueWithGoogle": "Continuer avec Google",
+    "googleWorking": "Connexion…",
+    "googleFailed": "Échec Google",
+    "pendingApproval": "Votre compte est en attente d’approbation. Vous recevrez un e-mail une fois approuvé.",
+    "noAccount": "Pas de compte ? S’inscrire",
+    "haveAccount": "Déjà inscrit ? Se connecter"
   }
 }
