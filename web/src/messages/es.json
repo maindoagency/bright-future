@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "BrightFuture — Mentores, becas, futuros más brillantes",
+    "description": "Una plataforma que conecta estudiantes con mentores y becas y registra el progreso."
+  },
+  "brand": "BrightFuture",
+  "nav": {
+    "scholarships": "Becas",
+    "mentors": "Mentores",
+    "howItWorks": "Cómo funciona",
+    "about": "Acerca de",
+    "login": "Iniciar sesión",
+    "getStarted": "Empezar"
+  },
+  "footer": {
+    "tagline": "Una plataforma. Más oportunidades. Futuros más brillantes.",
+    "explore": "Explorar",
+    "findScholarships": "Buscar becas",
+    "findMentors": "Buscar mentores",
+    "forProviders": "Para proveedores",
+    "legal": "Legal",
+    "privacy": "Política de privacidad",
+    "terms": "Términos",
+    "safeguarding": "Protección"
+  },
+  "home": {
+    "headline": "Una plataforma. Más oportunidades. Futuros más brillantes.",
+    "sub": "Conecta con mentores, descubre becas para las que realmente calificas y sigue tu progreso — web y móvil sobre la misma API Django.",
+    "ctaMentor": "Encontrar un mentor",
+    "ctaScholarships": "Descubrir becas",
+    "howTitle": "Cómo funciona BrightFuture",
+    "step1Title": "Crea tu perfil",
+    "step1Body": "Comparte áreas, metas e intereses para un emparejamiento honesto.",
+    "step2Title": "Ve coincidencias ordenadas",
+    "step2Body": "Becas y mentores con puntuación y motivos claros — no son garantías.",
+    "step3Title": "Postula y crece",
+    "step3Body": "Envía solicitudes, conéctate con mentores y sigue hitos.",
+    "rolesTitle": "Hecho para cada rol del ecosistema",
+    "rolesBody": "Estudiantes, mentores, proveedores de becas, instituciones y administradores — cada uno con su panel en las mismas APIs.",
+    "roleLearners": "Estudiantes",
+    "roleMentors": "Mentores",
+    "roleProviders": "Proveedores",
+    "roleInstitutions": "Instituciones",
+    "roleAdmins": "Administradores"
+  },
+  "auth": {
+    "loginTitle": "Iniciar sesión",
+    "loginHint": "Usa tu cuenta BrightFuture.",
+    "email": "Correo",
+    "password": "Contraseña",
+    "signingIn": "Entrando…",
+    "signIn": "Entrar",
+    "noAccount": "¿Sin cuenta?",
+    "registerLink": "Registrarse",
+    "registerTitle": "Crea tu cuenta",
+    "iAmA": "Soy",
+    "learner": "Estudiante",
+    "mentor": "Mentor",
+    "provider": "Proveedor de becas",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "orgName": "Nombre de la organización",
+    "creating": "Creando…",
+    "createAccount": "Crear cuenta",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "language": "Idioma preferido"
+  },
+  "scholarships": {
+    "title": "Buscar becas",
+    "intro": "Listados verificados de la API BrightFuture. Inicia sesión para puntuaciones personalizadas.",
+    "cta": "Crea una cuenta de estudiante para coincidencias ordenadas →",
+    "fallbackNote": "Mostrando fuente en inglés — traducción aún no disponible",
+    "loading": "Cargando becas…",
+    "empty": "No se encontraron becas."
+  },
+  "mentors": {
+    "title": "Buscar mentores",
+    "intro": "Mentores humanos en STEM, medicina, negocios y más.",
+    "cta": "Únete como estudiante o mentor →",
+    "loading": "Cargando mentores…",
+    "empty": "No se encontraron mentores."
+  },
+  "dashboard": {
+    "eyebrow": "Espacio del estudiante",
+    "welcome": "Bienvenido de nuevo, {name}",
+    "intro": "Becas y mentores ordenados por el motor de emparejamiento. Las puntuaciones son recomendaciones, no garantías.",
+    "topScholarships": "Mejores becas",
+    "topMentors": "Mejores mentores",
+    "pleaseLogin": "Inicia sesión para ver tu panel.",
+    "login": "Iniciar sesión",
+    "loading": "Cargando tu espacio…"
+  },
+  "pages": {
+    "aboutTitle": "Acerca de BrightFuture",
+    "aboutBody": "BrightFuture conecta estudiantes con mentores, becas y orientación profesional para que las oportunidades no se dispersen.",
+    "howTitle": "Cómo funciona",
+    "how1": "Crea una cuenta de estudiante, mentor o proveedor.",
+    "how2": "Completa tu perfil para un emparejamiento con señales reales.",
+    "how3": "Descubre becas y mentores ordenados por la API Django compartida.",
+    "how4": "Postula, conéctate y sigue el progreso en un solo lugar.",
+    "providersTitle": "Para proveedores de becas",
+    "providersBody": "Publica becas, revisa solicitudes y llega a estudiantes elegibles — con aislamiento por organización.",
+    "providersCta": "Regístrate como proveedor →",
+    "privacyTitle": "Política de privacidad",
+    "privacyBody": "BrightFuture trata datos personales para conectar estudiantes con oportunidades, con control de acceso por rol.",
+    "termsTitle": "Términos y condiciones",
+    "termsBody": "Al usar BrightFuture aceptas usarlo de forma legal. Las puntuaciones son solo recomendaciones.",
+    "safeguardingTitle": "Política de protección",
+    "safeguardingBody": "BrightFuture toma en serio la protección infantil, con verificación de mentores y consentimiento parental.",
+    "mentorPortalTitle": "Portal del mentor",
+    "mentorPortalBody": "Gestiona solicitudes, mentorados y disponibilidad.",
+    "mentorLogin": "Acceso de mentor →",
+    "providerPortalTitle": "Portal del proveedor",
+    "providerPortalBody": "Crea becas, publica listados y revisa solicitudes.",
+    "providerLogin": "Acceso de proveedor →",
+    "adminTitle": "Administración de la plataforma",
+    "adminDenied": "Se requiere inicio de sesión de administrador.",
+    "adminLoading": "Cargando indicadores…"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  },
+  "common": {
+    "error": "Algo salió mal",
+    "loading": "Cargando…"
+  }
+}

@@ -2,9 +2,12 @@ import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
 import { Text } from "react-native";
+import { I18nextProvider, useTranslation } from "react-i18next";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { WebShell } from "./src/components/WebShell";
+import i18n, { loadStoredLanguage } from "./src/i18n";
 import type { MainTabParamList, RootStackParamList } from "./src/navigation";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { HomeScreen } from "./src/screens/HomeScreen";
@@ -51,6 +54,7 @@ function TabLabel({
 }
 
 function MainTabs() {
+  const { t } = useTranslation();
   return (
     <Tab.Navigator
       screenOptions={{
@@ -69,9 +73,9 @@ function MainTabs() {
         name="Dashboard"
         component={DashboardScreen}
         options={{
-          title: "Overview",
+          title: t("dashboard.title"),
           tabBarLabel: ({ focused }) => (
-            <TabLabel label="Overview" focused={focused} />
+            <TabLabel label={t("tabs.home")} focused={focused} />
           ),
           tabBarIcon: () => null,
         }}
@@ -80,8 +84,9 @@ function MainTabs() {
         name="Mentors"
         component={MentorsScreen}
         options={{
+          title: t("tabs.mentors"),
           tabBarLabel: ({ focused }) => (
-            <TabLabel label="Mentors" focused={focused} />
+            <TabLabel label={t("tabs.mentors")} focused={focused} />
           ),
           tabBarIcon: () => null,
         }}
@@ -90,8 +95,9 @@ function MainTabs() {
         name="Scholarships"
         component={ScholarshipsScreen}
         options={{
+          title: t("tabs.scholarships"),
           tabBarLabel: ({ focused }) => (
-            <TabLabel label="Funding" focused={focused} />
+            <TabLabel label={t("tabs.scholarships")} focused={focused} />
           ),
           tabBarIcon: () => null,
         }}
@@ -100,8 +106,9 @@ function MainTabs() {
         name="Progress"
         component={ProgressScreen}
         options={{
+          title: t("tabs.progress"),
           tabBarLabel: ({ focused }) => (
-            <TabLabel label="Progress" focused={focused} />
+            <TabLabel label={t("tabs.progress")} focused={focused} />
           ),
           tabBarIcon: () => null,
         }}
@@ -110,31 +117,50 @@ function MainTabs() {
   );
 }
 
-export default function App() {
+function RootNavigator() {
+  const { t } = useTranslation();
   return (
-    <SafeAreaProvider>
-      <WebShell>
-        <NavigationContainer theme={navTheme}>
-          <StatusBar style="dark" />
-          <Stack.Navigator>
-            <Stack.Screen
-              name="Home"
-              component={HomeScreen}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="Onboard"
-              component={OnboardScreen}
-              options={{ title: "Get matched" }}
-            />
-            <Stack.Screen
-              name="Main"
-              component={MainTabs}
-              options={{ headerShown: false }}
-            />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </WebShell>
-    </SafeAreaProvider>
+    <NavigationContainer theme={navTheme}>
+      <StatusBar style="dark" />
+      <Stack.Navigator>
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Onboard"
+          component={OnboardScreen}
+          options={{ title: t("getMatched") }}
+        />
+        <Stack.Screen
+          name="Main"
+          component={MainTabs}
+          options={{ headerShown: false }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+export default function App() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    void loadStoredLanguage().finally(() => setReady(true));
+  }, []);
+
+  if (!ready) {
+    return null;
+  }
+
+  return (
+    <I18nextProvider i18n={i18n}>
+      <SafeAreaProvider>
+        <WebShell>
+          <RootNavigator />
+        </WebShell>
+      </SafeAreaProvider>
+    </I18nextProvider>
   );
 }

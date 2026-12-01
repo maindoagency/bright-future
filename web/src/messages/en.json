@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "BrightFuture — Mentors, scholarships, brighter futures",
+    "description": "One platform that matches learners with mentors and scholarships and tracks progress."
+  },
+  "brand": "BrightFuture",
+  "nav": {
+    "scholarships": "Scholarships",
+    "mentors": "Mentors",
+    "howItWorks": "How it works",
+    "about": "About",
+    "login": "Log in",
+    "getStarted": "Get started"
+  },
+  "footer": {
+    "tagline": "One platform. More opportunities. Brighter futures.",
+    "explore": "Explore",
+    "findScholarships": "Find scholarships",
+    "findMentors": "Find mentors",
+    "forProviders": "For providers",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms",
+    "safeguarding": "Safeguarding"
+  },
+  "home": {
+    "headline": "One platform. More opportunities. Brighter futures.",
+    "sub": "Match with mentors, discover scholarships you actually qualify for, and track your progress — web and mobile on one Django API.",
+    "ctaMentor": "Find a mentor",
+    "ctaScholarships": "Discover scholarships",
+    "howTitle": "How BrightFuture works",
+    "step1Title": "Build your profile",
+    "step1Body": "Share fields, goals and interests so matching stays honest.",
+    "step2Title": "See ranked fits",
+    "step2Body": "Scholarships and mentors scored with clear reasons — not guarantees.",
+    "step3Title": "Apply and grow",
+    "step3Body": "Submit applications, connect with mentors, and track milestones.",
+    "rolesTitle": "Built for every role in the ecosystem",
+    "rolesBody": "Learners, mentors, scholarship providers, institutions and platform admins — each with their own dashboard on the same secure APIs.",
+    "roleLearners": "Learners",
+    "roleMentors": "Mentors",
+    "roleProviders": "Providers",
+    "roleInstitutions": "Institutions",
+    "roleAdmins": "Administrators"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "loginHint": "Use your BrightFuture account.",
+    "email": "Email",
+    "password": "Password",
+    "signingIn": "Signing in…",
+    "signIn": "Sign in",
+    "noAccount": "No account?",
+    "registerLink": "Register",
+    "registerTitle": "Create your account",
+    "iAmA": "I am a",
+    "learner": "Learner",
+    "mentor": "Mentor",
+    "provider": "Scholarship provider",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "orgName": "Organisation name",
+    "creating": "Creating…",
+    "createAccount": "Create account",
+    "haveAccount": "Already registered?",
+    "language": "Preferred language"
+  },
+  "scholarships": {
+    "title": "Find scholarships",
+    "intro": "Verified listings from the BrightFuture API. Log in for personalised match scores.",
+    "cta": "Create a learner account for ranked matches →",
+    "fallbackNote": "Showing English source — translation not yet available",
+    "loading": "Loading scholarships…",
+    "empty": "No scholarships found."
+  },
+  "mentors": {
+    "title": "Find mentors",
+    "intro": "Human mentors across STEM, medicine, business and more.",
+    "cta": "Join as a learner or mentor →",
+    "loading": "Loading mentors…",
+    "empty": "No mentors found."
+  },
+  "dashboard": {
+    "eyebrow": "Learner hub",
+    "welcome": "Welcome back, {name}",
+    "intro": "Ranked scholarships and mentors from the BrightFuture matching engine. Scores are recommendations, not guarantees.",
+    "topScholarships": "Top scholarships",
+    "topMentors": "Top mentors",
+    "pleaseLogin": "Please log in to view your dashboard.",
+    "login": "Log in",
+    "loading": "Loading your hub…"
+  },
+  "pages": {
+    "aboutTitle": "About BrightFuture",
+    "aboutBody": "BrightFuture connects learners with mentors, scholarships and career guidance so opportunities stop getting lost across scattered lists.",
+    "howTitle": "How it works",
+    "how1": "Create a learner, mentor or provider account.",
+    "how2": "Complete your profile so matching can use real eligibility signals.",
+    "how3": "Discover ranked scholarships and mentors from the shared Django API.",
+    "how4": "Apply, connect, and track progress in one place.",
+    "providersTitle": "For scholarship providers",
+    "providersBody": "Publish scholarships, review applications and reach eligible learners — with organisation-scoped access control.",
+    "providersCta": "Register as a provider →",
+    "privacyTitle": "Privacy Policy",
+    "privacyBody": "BrightFuture processes personal information to match learners with opportunities. Data is access-controlled by role. POPIA-aligned practices apply where South African residents are served.",
+    "termsTitle": "Terms and Conditions",
+    "termsBody": "By using BrightFuture you agree to use the platform lawfully. Match scores are recommendations only and do not guarantee funding, admission or mentorship outcomes.",
+    "safeguardingTitle": "Safeguarding Policy",
+    "safeguardingBody": "BrightFuture takes child safeguarding seriously. Mentor verification, reporting tools, age-aware registration and parental consent workflows are core product controls.",
+    "mentorPortalTitle": "Mentor portal",
+    "mentorPortalBody": "Manage requests, mentees and availability.",
+    "mentorLogin": "Mentor login →",
+    "providerPortalTitle": "Provider portal",
+    "providerPortalBody": "Create scholarships, publish listings and review applications via the provider APIs.",
+    "providerLogin": "Provider login →",
+    "adminTitle": "Platform administration",
+    "adminDenied": "Admin login required.",
+    "adminLoading": "Loading KPIs…"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  },
+  "common": {
+    "error": "Something went wrong",
+    "loading": "Loading…"
+  }
+}

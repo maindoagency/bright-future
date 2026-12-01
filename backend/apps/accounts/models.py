@@ -16,6 +16,13 @@ class Role(models.TextChoices):
     SUPPORT_AGENT = "support_agent", "Customer Support Agent"
 
 
+class SupportedLanguage(models.TextChoices):
+    ENGLISH = "en", "English"
+    PORTUGUESE = "pt", "Português"
+    SPANISH = "es", "Español"
+    FRENCH = "fr", "Français"
+
+
 class UserManager(BaseUserManager):
     def create_user(self, email: str, password: str | None = None, **extra):
         if not email:
@@ -44,7 +51,14 @@ class User(AbstractBaseUser, PermissionsMixin):
     )
     country = models.CharField(max_length=2, blank=True, help_text="ISO 3166-1 alpha-2")
     timezone = models.CharField(max_length=64, default="Africa/Johannesburg")
-    locale = models.CharField(max_length=16, default="en-ZA")
+    locale = models.CharField(max_length=16, default="en")
+    preferred_language = models.CharField(
+        max_length=8,
+        choices=SupportedLanguage.choices,
+        default=SupportedLanguage.ENGLISH,
+        db_index=True,
+        help_text="UI, notifications and AI response preference",
+    )
     email_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)

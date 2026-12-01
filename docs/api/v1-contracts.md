@@ -16,6 +16,8 @@ Errors: `{ "detail": string, "code"?: string, "errors"?: Record<string, string[]
 | POST | `/auth/password/forgot/` | no | Send reset |
 | POST | `/auth/password/reset/` | no | Confirm reset |
 | GET | `/auth/me/` | yes | Current user + roles + profile summary |
+| GET | `/auth/languages/` | no | Supported languages (`en`, `pt`, `es`, `fr`) |
+| PATCH | `/accounts/me/language/` | yes | Persist `preferred_language` |
 
 ## Learners
 
@@ -83,6 +85,12 @@ Errors: `{ "detail": string, "code"?: string, "errors"?: Record<string, string[]
 | POST | `/platform-admin/users/{id}/suspend/` | Suspend |
 | GET | `/platform-admin/scholarships/` | Moderation queue |
 | POST | `/platform-admin/verifications/{id}/approve/` | Approve |
+
+## Localisation
+
+- Pass `?lang=pt` (or `Accept-Language`) on scholarship reads to resolve `ScholarshipTranslation`.
+- Responses include `locale`, `translation_status` (`translated` | `fallback` | `missing` | `canonical`), and `available_languages`.
+- Admin: `GET /platform-admin/translations/completeness/` returns live module × language percentages.
 
 ## Matching payload shape
 

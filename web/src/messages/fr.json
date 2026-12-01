@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "BrightFuture — Mentors, bourses, avenirs plus lumineux",
+    "description": "Une plateforme qui relie apprenants, mentors et bourses et suit les progrès."
+  },
+  "brand": "BrightFuture",
+  "nav": {
+    "scholarships": "Bourses",
+    "mentors": "Mentors",
+    "howItWorks": "Comment ça marche",
+    "about": "À propos",
+    "login": "Connexion",
+    "getStarted": "Commencer"
+  },
+  "footer": {
+    "tagline": "Une plateforme. Plus d’opportunités. Des avenirs plus lumineux.",
+    "explore": "Explorer",
+    "findScholarships": "Trouver des bourses",
+    "findMentors": "Trouver des mentors",
+    "forProviders": "Pour les fournisseurs",
+    "legal": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions",
+    "safeguarding": "Protection"
+  },
+  "home": {
+    "headline": "Une plateforme. Plus d’opportunités. Des avenirs plus lumineux.",
+    "sub": "Trouvez des mentors, découvrez des bourses pour lesquelles vous êtes vraiment éligible et suivez vos progrès — web et mobile sur la même API Django.",
+    "ctaMentor": "Trouver un mentor",
+    "ctaScholarships": "Découvrir des bourses",
+    "howTitle": "Comment BrightFuture fonctionne",
+    "step1Title": "Créez votre profil",
+    "step1Body": "Partagez filières, objectifs et centres d’intérêt pour un matching honnête.",
+    "step2Title": "Voyez des correspondances classées",
+    "step2Body": "Bourses et mentors notés avec des raisons claires — sans garantie.",
+    "step3Title": "Postulez et progressez",
+    "step3Body": "Envoyez des candidatures, connectez-vous à des mentors et suivez les jalons.",
+    "rolesTitle": "Conçu pour chaque rôle de l’écosystème",
+    "rolesBody": "Apprenants, mentors, fournisseurs de bourses, institutions et administrateurs — chacun avec son tableau de bord sur les mêmes API.",
+    "roleLearners": "Apprenants",
+    "roleMentors": "Mentors",
+    "roleProviders": "Fournisseurs",
+    "roleInstitutions": "Institutions",
+    "roleAdmins": "Administrateurs"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginHint": "Utilisez votre compte BrightFuture.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signingIn": "Connexion…",
+    "signIn": "Se connecter",
+    "noAccount": "Pas de compte ?",
+    "registerLink": "S’inscrire",
+    "registerTitle": "Créer votre compte",
+    "iAmA": "Je suis",
+    "learner": "Apprenant",
+    "mentor": "Mentor",
+    "provider": "Fournisseur de bourses",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "orgName": "Nom de l’organisation",
+    "creating": "Création…",
+    "createAccount": "Créer un compte",
+    "haveAccount": "Déjà inscrit ?",
+    "language": "Langue préférée"
+  },
+  "scholarships": {
+    "title": "Trouver des bourses",
+    "intro": "Annonces vérifiées via l’API BrightFuture. Connectez-vous pour des scores personnalisés.",
+    "cta": "Créer un compte apprenant pour des matches classés →",
+    "fallbackNote": "Affichage de la source anglaise — traduction pas encore disponible",
+    "loading": "Chargement des bourses…",
+    "empty": "Aucune bourse trouvée."
+  },
+  "mentors": {
+    "title": "Trouver des mentors",
+    "intro": "Mentors humains en STEM, médecine, business et plus.",
+    "cta": "Rejoindre comme apprenant ou mentor →",
+    "loading": "Chargement des mentors…",
+    "empty": "Aucun mentor trouvé."
+  },
+  "dashboard": {
+    "eyebrow": "Espace apprenant",
+    "welcome": "Bon retour, {name}",
+    "intro": "Bourses et mentors classés par le moteur de matching. Les scores sont des recommandations, pas des garanties.",
+    "topScholarships": "Meilleures bourses",
+    "topMentors": "Meilleurs mentors",
+    "pleaseLogin": "Connectez-vous pour voir votre tableau de bord.",
+    "login": "Connexion",
+    "loading": "Chargement de votre espace…"
+  },
+  "pages": {
+    "aboutTitle": "À propos de BrightFuture",
+    "aboutBody": "BrightFuture relie apprenants, mentors, bourses et orientation pour que les opportunités ne se dispersent plus.",
+    "howTitle": "Comment ça marche",
+    "how1": "Créez un compte apprenant, mentor ou fournisseur.",
+    "how2": "Complétez votre profil pour un matching basé sur de vrais critères.",
+    "how3": "Découvrez bourses et mentors classés via l’API Django partagée.",
+    "how4": "Postulez, connectez-vous et suivez vos progrès au même endroit.",
+    "providersTitle": "Pour les fournisseurs de bourses",
+    "providersBody": "Publiez des bourses, examinez les candidatures et touchez des apprenants éligibles — avec isolation par organisation.",
+    "providersCta": "S’inscrire comme fournisseur →",
+    "privacyTitle": "Politique de confidentialité",
+    "privacyBody": "BrightFuture traite des données personnelles pour relier apprenants et opportunités, avec un contrôle d’accès par rôle.",
+    "termsTitle": "Conditions générales",
+    "termsBody": "En utilisant BrightFuture, vous acceptez une utilisation légale. Les scores sont uniquement des recommandations.",
+    "safeguardingTitle": "Politique de protection",
+    "safeguardingBody": "BrightFuture prend au sérieux la protection des mineurs, avec vérification des mentors et consentement parental.",
+    "mentorPortalTitle": "Portail mentor",
+    "mentorPortalBody": "Gérez demandes, mentorés et disponibilités.",
+    "mentorLogin": "Connexion mentor →",
+    "providerPortalTitle": "Portail fournisseur",
+    "providerPortalBody": "Créez des bourses, publiez des annonces et examinez les candidatures.",
+    "providerLogin": "Connexion fournisseur →",
+    "adminTitle": "Administration de la plateforme",
+    "adminDenied": "Connexion administrateur requise.",
+    "adminLoading": "Chargement des indicateurs…"
+  },
+  "language": {
+    "label": "Langue",
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  },
+  "common": {
+    "error": "Une erreur s’est produite",
+    "loading": "Chargement…"
+  }
+}

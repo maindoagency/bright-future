@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "BrightFuture — Mentores, bolsas, futuros mais brilhantes",
+    "description": "Uma plataforma que liga alunos a mentores e bolsas e acompanha o progresso."
+  },
+  "brand": "BrightFuture",
+  "nav": {
+    "scholarships": "Bolsas",
+    "mentors": "Mentores",
+    "howItWorks": "Como funciona",
+    "about": "Sobre",
+    "login": "Entrar",
+    "getStarted": "Começar"
+  },
+  "footer": {
+    "tagline": "Uma plataforma. Mais oportunidades. Futuros mais brilhantes.",
+    "explore": "Explorar",
+    "findScholarships": "Encontrar bolsas",
+    "findMentors": "Encontrar mentores",
+    "forProviders": "Para provedores",
+    "legal": "Legal",
+    "privacy": "Política de privacidade",
+    "terms": "Termos",
+    "safeguarding": "Proteção"
+  },
+  "home": {
+    "headline": "Uma plataforma. Mais oportunidades. Futuros mais brilhantes.",
+    "sub": "Encontre mentores, descubra bolsas para as quais se qualifica e acompanhe o progresso — web e mobile na mesma API Django.",
+    "ctaMentor": "Encontrar um mentor",
+    "ctaScholarships": "Descobrir bolsas",
+    "howTitle": "Como o BrightFuture funciona",
+    "step1Title": "Crie o seu perfil",
+    "step1Body": "Partilhe áreas, objetivos e interesses para um matching honesto.",
+    "step2Title": "Veja encaixes ordenados",
+    "step2Body": "Bolsas e mentores com pontuação e razões claras — sem garantias.",
+    "step3Title": "Candidate-se e evolua",
+    "step3Body": "Envie candidaturas, ligue-se a mentores e acompanhe marcos.",
+    "rolesTitle": "Feito para todos os papéis do ecossistema",
+    "rolesBody": "Alunos, mentores, provedores de bolsas, instituições e administradores — cada um com o seu painel nas mesmas APIs.",
+    "roleLearners": "Alunos",
+    "roleMentors": "Mentores",
+    "roleProviders": "Provedores",
+    "roleInstitutions": "Instituições",
+    "roleAdmins": "Administradores"
+  },
+  "auth": {
+    "loginTitle": "Entrar",
+    "loginHint": "Use a sua conta BrightFuture.",
+    "email": "Email",
+    "password": "Palavra-passe",
+    "signingIn": "A entrar…",
+    "signIn": "Entrar",
+    "noAccount": "Sem conta?",
+    "registerLink": "Registar",
+    "registerTitle": "Criar a sua conta",
+    "iAmA": "Sou",
+    "learner": "Aluno",
+    "mentor": "Mentor",
+    "provider": "Provedor de bolsas",
+    "firstName": "Nome",
+    "lastName": "Apelido",
+    "orgName": "Nome da organização",
+    "creating": "A criar…",
+    "createAccount": "Criar conta",
+    "haveAccount": "Já tem conta?",
+    "language": "Idioma preferido"
+  },
+  "scholarships": {
+    "title": "Encontrar bolsas",
+    "intro": "Listagens verificadas da API BrightFuture. Entre para ver pontuações personalizadas.",
+    "cta": "Criar conta de aluno para matches ordenados →",
+    "fallbackNote": "A mostrar a fonte em inglês — tradução ainda não disponível",
+    "loading": "A carregar bolsas…",
+    "empty": "Nenhuma bolsa encontrada."
+  },
+  "mentors": {
+    "title": "Encontrar mentores",
+    "intro": "Mentores humanos em STEM, medicina, negócios e mais.",
+    "cta": "Junte-se como aluno ou mentor →",
+    "loading": "A carregar mentores…",
+    "empty": "Nenhum mentor encontrado."
+  },
+  "dashboard": {
+    "eyebrow": "Área do aluno",
+    "welcome": "Bem-vindo de volta, {name}",
+    "intro": "Bolsas e mentores ordenados pelo motor de matching. As pontuações são recomendações, não garantias.",
+    "topScholarships": "Principais bolsas",
+    "topMentors": "Principais mentores",
+    "pleaseLogin": "Entre para ver o seu painel.",
+    "login": "Entrar",
+    "loading": "A carregar a sua área…"
+  },
+  "pages": {
+    "aboutTitle": "Sobre o BrightFuture",
+    "aboutBody": "O BrightFuture liga alunos a mentores, bolsas e orientação de carreira para que as oportunidades deixem de se perder.",
+    "howTitle": "Como funciona",
+    "how1": "Crie uma conta de aluno, mentor ou provedor.",
+    "how2": "Complete o perfil para o matching usar critérios reais.",
+    "how3": "Descubra bolsas e mentores ordenados pela API Django partilhada.",
+    "how4": "Candidate-se, ligue-se e acompanhe o progresso num só lugar.",
+    "providersTitle": "Para provedores de bolsas",
+    "providersBody": "Publique bolsas, reveja candidaturas e chegue a alunos elegíveis — com isolamento por organização.",
+    "providersCta": "Registar como provedor →",
+    "privacyTitle": "Política de privacidade",
+    "privacyBody": "O BrightFuture trata dados pessoais para ligar alunos a oportunidades, com controlo de acesso por papel.",
+    "termsTitle": "Termos e condições",
+    "termsBody": "Ao usar o BrightFuture, compromete-se a utilizar a plataforma de forma legal. As pontuações são apenas recomendações.",
+    "safeguardingTitle": "Política de proteção",
+    "safeguardingBody": "O BrightFuture leva a proteção de menores a sério, com verificação de mentores e consentimento parental.",
+    "mentorPortalTitle": "Portal do mentor",
+    "mentorPortalBody": "Gerir pedidos, mentorandos e disponibilidade.",
+    "mentorLogin": "Entrar como mentor →",
+    "providerPortalTitle": "Portal do provedor",
+    "providerPortalBody": "Criar bolsas, publicar listagens e rever candidaturas.",
+    "providerLogin": "Entrar como provedor →",
+    "adminTitle": "Administração da plataforma",
+    "adminDenied": "É necessário login de administrador.",
+    "adminLoading": "A carregar indicadores…"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  },
+  "common": {
+    "error": "Algo correu mal",
+    "loading": "A carregar…"
+  }
+}

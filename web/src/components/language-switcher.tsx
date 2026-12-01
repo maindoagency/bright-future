@@ -1,0 +1,53 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { routing, type AppLocale } from "@/i18n/routing";
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8765";
+
+export function LanguageSwitcher({ className = "" }: { className?: string }) {
+  const t = useTranslations("language");
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  async function onChange(next: AppLocale) {
+    localStorage.setItem("bf_locale", next);
+    const token = localStorage.getItem("bf_access");
+    if (token) {
+      try {
+        await fetch(`${API_BASE}/api/v1/accounts/me/language/`, {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ preferred_language: next }),
+        });
+      } catch {
+        // Preference still applies locally even if sync fails.
+      }
+    }
+    router.replace(pathname, { locale: next });
+  }
+
+  return (
+    <label className={`inline-flex items-center gap-1 text-sm ${className}`}>
+      <span className="sr-only">{t("label")}</span>
+      <select
+        aria-label={t("label")}
+        className="rounded-md border border-[var(--bf-border)] bg-white/90 px-2 py-1 text-[var(--bf-ink)]"
+        value={locale}
+        onChange={(e) => onChange(e.target.value as AppLocale)}
+      >
+        {routing.locales.map((code) => (
+          <option key={code} value={code}>
+            {t(code)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

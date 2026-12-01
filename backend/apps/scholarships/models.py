@@ -86,3 +86,37 @@ class SavedScholarship(models.Model):
 
     class Meta:
         unique_together = ("learner", "scholarship")
+
+
+class ScholarshipTranslation(models.Model):
+    """Localized copy for a scholarship. Canonical fields stay on Scholarship."""
+
+    class Language(models.TextChoices):
+        ENGLISH = "en", "English"
+        PORTUGUESE = "pt", "Português"
+        SPANISH = "es", "Español"
+        FRENCH = "fr", "Français"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    scholarship = models.ForeignKey(
+        Scholarship, on_delete=models.CASCADE, related_name="translations"
+    )
+    language = models.CharField(max_length=8, choices=Language.choices)
+    title = models.CharField(max_length=220)
+    description = models.TextField()
+    eligibility_summary = models.TextField(blank=True)
+    application_instructions = models.TextField(blank=True)
+    is_human_reviewed = models.BooleanField(
+        default=False,
+        help_text="Official/legal translations must be human-reviewed before publish",
+    )
+    published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ("scholarship", "language")
+        indexes = [models.Index(fields=["language", "published"])]
+
+    def __str__(self) -> str:
+        return f"{self.scholarship_id}:{self.language}"

@@ -1,0 +1,43 @@
+{
+  "brand": "BrightFuture",
+  "tagline": "Uma plataforma. Mais oportunidades. Futuros mais brilhantes.",
+  "getMatched": "Obter matches",
+  "language": "Idioma",
+  "home": {
+    "subtitle": "Encontre mentores e bolsas e acompanhe o seu progresso."
+  },
+  "tabs": {
+    "home": "Início",
+    "mentors": "Mentores",
+    "scholarships": "Bolsas",
+    "progress": "Progresso"
+  },
+  "onboard": {
+    "title": "Crie o seu perfil de aluno",
+    "name": "Nome",
+    "school": "Escola",
+    "grade": "Ano",
+    "goal": "Objetivo",
+    "fields": "Áreas de interesse",
+    "interests": "Interesses de mentoria",
+    "save": "Guardar e continuar",
+    "saving": "A guardar…"
+  },
+  "dashboard": {
+    "title": "A sua área",
+    "topMentors": "Principais mentores",
+    "topScholarships": "Principais bolsas",
+    "loading": "A carregar a sua área…"
+  },
+  "common": {
+    "loading": "A carregar…",
+    "error": "Algo correu mal",
+    "retry": "Tentar novamente"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  }
+}

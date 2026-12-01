@@ -2,7 +2,7 @@ from django.contrib.auth import authenticate
 from django.db import transaction
 from rest_framework import serializers
 
-from apps.accounts.models import Role, RoleAssignment, User
+from apps.accounts.models import Role, RoleAssignment, SupportedLanguage, User
 from apps.learners.models import LearnerProfile
 from apps.mentors.models import MentorProfile
 from apps.providers.models import Organisation, OrganisationMembership
@@ -20,6 +20,11 @@ class RegisterSerializer(serializers.Serializer):
             Role.SCHOLARSHIP_PROVIDER,
         ]
     )
+    preferred_language = serializers.ChoiceField(
+        choices=SupportedLanguage.choices,
+        required=False,
+        default=SupportedLanguage.ENGLISH,
+    )
     organisation_name = serializers.CharField(required=False, allow_blank=True)
 
     def validate_email(self, value: str) -> str:
@@ -30,12 +35,17 @@ class RegisterSerializer(serializers.Serializer):
     @transaction.atomic
     def create(self, validated_data):
         role = validated_data["role"]
+        preferred_language = validated_data.get(
+            "preferred_language", SupportedLanguage.ENGLISH
+        )
         user = User.objects.create_user(
             email=validated_data["email"],
             password=validated_data["password"],
             first_name=validated_data.get("first_name", ""),
             last_name=validated_data.get("last_name", ""),
             primary_role=role,
+            preferred_language=preferred_language,
+            locale=preferred_language,
         )
         org = None
         if role == Role.SCHOLARSHIP_PROVIDER:
@@ -71,6 +81,7 @@ class UserSerializer(serializers.ModelSerializer):
             "country",
             "timezone",
             "locale",
+            "preferred_language",
             "email_verified",
             "created_at",
         ]

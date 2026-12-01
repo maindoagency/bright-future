@@ -1,0 +1,43 @@
+{
+  "brand": "BrightFuture",
+  "tagline": "One platform. More opportunities. Brighter futures.",
+  "getMatched": "Get matched",
+  "language": "Language",
+  "home": {
+    "subtitle": "Match with mentors and scholarships, then track your progress."
+  },
+  "tabs": {
+    "home": "Home",
+    "mentors": "Mentors",
+    "scholarships": "Scholarships",
+    "progress": "Progress"
+  },
+  "onboard": {
+    "title": "Build your learner profile",
+    "name": "Name",
+    "school": "School",
+    "grade": "Grade",
+    "goal": "Goal",
+    "fields": "Fields of interest",
+    "interests": "Mentoring interests",
+    "save": "Save and continue",
+    "saving": "Saving…"
+  },
+  "dashboard": {
+    "title": "Your hub",
+    "topMentors": "Top mentors",
+    "topScholarships": "Top scholarships",
+    "loading": "Loading your hub…"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  }
+}

@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
+import i18n from "../i18n";
 import type {
   DashboardData,
   LearnerProfile,
@@ -39,14 +40,18 @@ export async function clearTokens(): Promise<void> {
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = await getToken();
+  const lang = (i18n.language || "en").split("-")[0];
   const headers: Record<string, string> = {
     Accept: "application/json",
+    "Accept-Language": lang,
     ...(options.headers as Record<string, string> | undefined),
   };
   if (options.body) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`${API_BASE}/api/v1${path}`, {
+  const separator = path.includes("?") ? "&" : "?";
+  const localizedPath = `${path}${separator}lang=${encodeURIComponent(lang)}`;
+  const response = await fetch(`${API_BASE}/api/v1${localizedPath}`, {
     ...options,
     headers,
   });

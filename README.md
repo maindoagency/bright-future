@@ -67,8 +67,17 @@ docker compose -f infrastructure/docker/docker-compose.yml up --build
 - [Database schema](docs/database/schema.md)
 - [API v1 contracts](docs/api/v1-contracts.md)
 
+## Languages (core requirement)
+
+BrightFuture is multilingual from day one — **English · Português · Español · Français** — with equal functionality.
+
+- Web routes: `/en`, `/pt`, `/es`, `/fr` (next-intl; language switcher in nav)
+- Mobile: i18next + device/detection + persisted preference
+- API: `User.preferred_language`, `?lang=` / `Accept-Language`, `ScholarshipTranslation`, notification templates, admin completeness API
+- Docs: [docs/architecture/multilingual.md](docs/architecture/multilingual.md)
+
 ## Release status
 
-**Release 1 foundation is in progress:** auth, roles, scholarships, applications, mentorship requests, matching, admin KPIs, Next.js shell, mobile API v1 client.
+**Release 1 foundation is in progress:** auth, roles, scholarships, applications, mentorship requests, matching, admin KPIs, Next.js shell, mobile API v1 client, **four-language i18n foundation**.
 
 Later releases: AI mentoring, full dashboards per role, AWS production, store builds — see the roadmap. Do not treat unfinished modules as production-complete.

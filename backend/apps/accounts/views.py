@@ -4,8 +4,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from apps.accounts.models import SupportedLanguage
 from apps.accounts.serializers import LoginSerializer, RegisterSerializer, UserSerializer
 from apps.audit_logs.models import AuditLog
+from common.i18n import LANGUAGE_NATIVE_NAMES, SUPPORTED_LANGUAGES
 
 
 def tokens_for_user(user):
@@ -71,3 +73,40 @@ class LogoutView(APIView):
         except Exception:
             return Response({"detail": "Invalid token"}, status=status.HTTP_400_BAD_REQUEST)
         return Response({"detail": "Logged out"})
+
+
+class LanguagesView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        return Response(
+            {
+                "default": "en",
+                "languages": [
+                    {"code": code, "native_name": LANGUAGE_NATIVE_NAMES[code]}
+                    for code in SUPPORTED_LANGUAGES
+                ],
+            }
+        )
+
+
+class PreferredLanguageView(APIView):
+    def patch(self, request):
+        language = request.data.get("preferred_language") or request.data.get("language")
+        if language not in SupportedLanguage.values:
+            return Response(
+                {"detail": "Unsupported language. Use en, pt, es or fr."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        user = request.user
+        user.preferred_language = language
+        user.locale = language
+        user.save(update_fields=["preferred_language", "locale", "updated_at"])
+        AuditLog.objects.create(
+            actor=user,
+            action="user.language_updated",
+            object_type="User",
+            object_id=str(user.id),
+            metadata={"preferred_language": language},
+        )
+        return Response(UserSerializer(user).data)

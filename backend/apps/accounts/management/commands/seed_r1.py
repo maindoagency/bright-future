@@ -9,7 +9,12 @@ from apps.accounts.models import Role, RoleAssignment, User
 from apps.learners.models import EducationLevel, LearnerProfile
 from apps.mentors.models import MentorProfile
 from apps.providers.models import Organisation, OrganisationMembership, VerificationStatus
-from apps.scholarships.models import FundingType, Scholarship, ScholarshipStatus
+from apps.scholarships.models import (
+    FundingType,
+    Scholarship,
+    ScholarshipStatus,
+    ScholarshipTranslation,
+)
 
 
 class Command(BaseCommand):
@@ -195,9 +200,62 @@ class Command(BaseCommand):
             },
         ]
         deadline = timezone.now() + timedelta(days=120)
+        translations = {
+            "Horizon STEM Bursary": {
+                "pt": {
+                    "title": "Bolsa Horizon STEM",
+                    "description": "Bolsa Horizon STEM — listagem verificada BrightFuture.",
+                    "eligibility_summary": "10.º–12.º ano · forte em matemática · rendimento familiar abaixo de R350k",
+                },
+                "es": {
+                    "title": "Beca Horizon STEM",
+                    "description": "Beca Horizon STEM — listado verificado de BrightFuture.",
+                    "eligibility_summary": "Grado 11–12 · matemáticas sólidas · ingreso familiar bajo R350k",
+                },
+                "fr": {
+                    "title": "Bourse Horizon STEM",
+                    "description": "Bourse Horizon STEM — annonce vérifiée BrightFuture.",
+                    "eligibility_summary": "Niveau 11–12 · solides maths · revenu familial sous R350k",
+                },
+            },
+            "Data for Good Scholarship": {
+                "pt": {
+                    "title": "Bolsa Data for Good",
+                    "description": "Bolsa Data for Good — listagem verificada BrightFuture.",
+                    "eligibility_summary": "Forte em matemática/estatística · interesse em impacto social",
+                },
+                "es": {
+                    "title": "Beca Data for Good",
+                    "description": "Beca Data for Good — listado verificado de BrightFuture.",
+                    "eligibility_summary": "Fuertes matemáticas/estadística · interés en impacto social",
+                },
+                "fr": {
+                    "title": "Bourse Data for Good",
+                    "description": "Bourse Data for Good — annonce vérifiée BrightFuture.",
+                    "eligibility_summary": "Maths/stats solides · intérêt pour l’impact social",
+                },
+            },
+            "Infrastructure Pathways Award": {
+                "pt": {
+                    "title": "Prémio Infrastructure Pathways",
+                    "description": "Prémio Infrastructure Pathways — listagem verificada BrightFuture.",
+                    "eligibility_summary": "Percurso em engenharia civil, mecânica ou ambiental",
+                },
+                "es": {
+                    "title": "Premio Infrastructure Pathways",
+                    "description": "Premio Infrastructure Pathways — listado verificado de BrightFuture.",
+                    "eligibility_summary": "Trayectoria en ingeniería civil, mecánica o ambiental",
+                },
+                "fr": {
+                    "title": "Prix Infrastructure Pathways",
+                    "description": "Prix Infrastructure Pathways — annonce vérifiée BrightFuture.",
+                    "eligibility_summary": "Parcours génie civil, mécanique ou environnemental",
+                },
+            },
+        }
         for item in scholarships:
             slug = slugify(item["title"])
-            Scholarship.objects.update_or_create(
+            scholarship, _ = Scholarship.objects.update_or_create(
                 slug=slug,
                 defaults={
                     "organisation": org,
@@ -219,6 +277,27 @@ class Command(BaseCommand):
                     "verified_at": timezone.now(),
                 },
             )
+            ScholarshipTranslation.objects.update_or_create(
+                scholarship=scholarship,
+                language="en",
+                defaults={
+                    "title": item["title"],
+                    "description": f"{item['title']} — verified BrightFuture listing.",
+                    "eligibility_summary": item["eligibility_summary"],
+                    "is_human_reviewed": True,
+                    "published": True,
+                },
+            )
+            for lang, payload in translations.get(item["title"], {}).items():
+                ScholarshipTranslation.objects.update_or_create(
+                    scholarship=scholarship,
+                    language=lang,
+                    defaults={
+                        **payload,
+                        "is_human_reviewed": True,
+                        "published": True,
+                    },
+                )
 
         self.stdout.write(self.style.SUCCESS("Release-1 seed complete."))
         self.stdout.write("admin@brightfuture.local / ChangeMeAdmin123!")

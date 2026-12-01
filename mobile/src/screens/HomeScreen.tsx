@@ -1,6 +1,8 @@
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { useTranslation } from "react-i18next";
+import { LanguagePicker } from "../components/LanguagePicker";
 import { PrimaryButton } from "../components/ui";
 import { colors, spacing } from "../theme";
 import type { RootStackParamList } from "../navigation";
@@ -8,28 +10,28 @@ import type { RootStackParamList } from "../navigation";
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 export function HomeScreen({ navigation }: Props) {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
       <View style={styles.hero}>
         <View style={styles.glowOne} />
         <View style={styles.glowTwo} />
-        <Text style={styles.brand}>BrightFuture</Text>
-        <Text style={styles.headline}>
-          Mentors and scholarships, matched to you—and progress you can see.
-        </Text>
-        <Text style={styles.support}>
-          Stop hunting scattered lists. Tell us your path, get ranked mentors and
-          funding from the Django API, and track every next step.
-        </Text>
+        <View style={styles.langPanel}>
+          <LanguagePicker />
+        </View>
+        <Text style={styles.brand}>{t("brand")}</Text>
+        <Text style={styles.headline}>{t("tagline")}</Text>
+        <Text style={styles.support}>{t("home.subtitle")}</Text>
         <View style={styles.actions}>
           <PrimaryButton
-            label="Get matched"
+            label={t("getMatched")}
             tone="amber"
             onPress={() => navigation.navigate("Onboard")}
           />
           <PrimaryButton
-            label="Open learner hub"
+            label={t("dashboard.title")}
             tone="teal"
             onPress={() => navigation.navigate("Main")}
           />
@@ -47,6 +49,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xl * 1.5,
     backgroundColor: colors.bgDeep,
+  },
+  langPanel: {
+    marginBottom: spacing.lg,
+    backgroundColor: "rgba(255,255,255,0.92)",
+    borderRadius: 12,
+    padding: 12,
   },
   glowOne: {
     position: "absolute",
@@ -78,17 +86,12 @@ const styles = StyleSheet.create({
     lineHeight: 28,
     fontWeight: "600",
     color: colors.teal50,
-    maxWidth: 360,
   },
   support: {
     marginTop: spacing.sm,
     fontSize: 15,
     lineHeight: 22,
     color: "rgba(204, 251, 241, 0.85)",
-    maxWidth: 360,
   },
-  actions: {
-    marginTop: spacing.lg,
-    gap: spacing.sm,
-  },
+  actions: { marginTop: spacing.lg, gap: spacing.sm },
 });

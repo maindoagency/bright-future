@@ -1,0 +1,43 @@
+{
+  "brand": "BrightFuture",
+  "tagline": "Una plataforma. Más oportunidades. Futuros más brillantes.",
+  "getMatched": "Obtener coincidencias",
+  "language": "Idioma",
+  "home": {
+    "subtitle": "Conecta con mentores y becas, y sigue tu progreso."
+  },
+  "tabs": {
+    "home": "Inicio",
+    "mentors": "Mentores",
+    "scholarships": "Becas",
+    "progress": "Progreso"
+  },
+  "onboard": {
+    "title": "Crea tu perfil de estudiante",
+    "name": "Nombre",
+    "school": "Escuela",
+    "grade": "Grado",
+    "goal": "Meta",
+    "fields": "Áreas de interés",
+    "interests": "Intereses de mentoría",
+    "save": "Guardar y continuar",
+    "saving": "Guardando…"
+  },
+  "dashboard": {
+    "title": "Tu espacio",
+    "topMentors": "Mejores mentores",
+    "topScholarships": "Mejores becas",
+    "loading": "Cargando tu espacio…"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "error": "Algo salió mal",
+    "retry": "Reintentar"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español",
+    "fr": "Français"
+  }
+}

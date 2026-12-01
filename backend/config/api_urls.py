@@ -1,7 +1,14 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from apps.accounts.views import LoginView, LogoutView, MeView, RegisterView
+from apps.accounts.views import (
+    LanguagesView,
+    LoginView,
+    LogoutView,
+    MeView,
+    PreferredLanguageView,
+    RegisterView,
+)
 from apps.applications.views import (
     ApplicationListCreateView,
     ApplicationStatusUpdateView,
@@ -20,7 +27,11 @@ from apps.mentorships.views import (
     MentorshipRequestListCreateView,
     MentorshipRequestRejectView,
 )
-from apps.platform_admin.views import PlatformDashboardView, PlatformUserListView
+from apps.platform_admin.views import (
+    PlatformDashboardView,
+    PlatformUserListView,
+    TranslationCompletenessView,
+)
 from apps.scholarships.views import (
     ProviderScholarshipCreateView,
     ProviderScholarshipPublishView,
@@ -47,6 +58,8 @@ urlpatterns = [
     path("auth/refresh/", TokenRefreshView.as_view()),
     path("auth/logout/", LogoutView.as_view()),
     path("auth/me/", MeView.as_view()),
+    path("auth/languages/", LanguagesView.as_view()),
+    path("accounts/me/language/", PreferredLanguageView.as_view()),
     path("learners/me/", LearnerMeView.as_view()),
     path("learners/me/onboarding/", LearnerOnboardingView.as_view()),
     path("mentors/", MentorListView.as_view()),
@@ -80,4 +93,8 @@ urlpatterns = [
     path("mentorships/", MentorshipListView.as_view()),
     path("platform-admin/dashboard/", PlatformDashboardView.as_view()),
     path("platform-admin/users/", PlatformUserListView.as_view()),
+    path(
+        "platform-admin/translations/completeness/",
+        TranslationCompletenessView.as_view(),
+    ),
 ]

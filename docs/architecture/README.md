@@ -135,8 +135,13 @@ First launch may target one country; the schema must not require a rewrite to ex
 
 ---
 
-## 8. Related docs
+## 8. Multilingual (core)
 
+BrightFuture is multilingual from day one: **English, Português, Español, Français** across web, mobile, APIs, notifications and AI. See [multilingual.md](./multilingual.md).
+
+## 9. Related docs
+
+- [Multilingual architecture](./multilingual.md)
 - [Database design](../database/schema.md)
 - [API contracts (v1)](../api/v1-contracts.md)
 - [Development roadmap](./development-roadmap.md)

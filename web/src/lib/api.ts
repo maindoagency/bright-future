@@ -7,6 +7,7 @@ async function request<T>(
   path: string,
   options: RequestInit = {},
   token?: string | null,
+  lang?: string | null,
 ): Promise<T> {
   const headers: Record<string, string> = {
     Accept: "application/json",
@@ -14,8 +15,15 @@ async function request<T>(
   };
   if (options.body) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
+  if (lang) headers["Accept-Language"] = lang;
 
-  const res = await fetch(`${API_BASE}/api/v1${path}`, { ...options, headers });
+  const separator = path.includes("?") ? "&" : "?";
+  const localizedPath = lang ? `${path}${separator}lang=${encodeURIComponent(lang)}` : path;
+
+  const res = await fetch(`${API_BASE}/api/v1${localizedPath}`, {
+    ...options,
+    headers,
+  });
   const data: unknown = await res.json().catch(() => ({}));
   if (!res.ok) {
     const detail =
@@ -29,8 +37,14 @@ async function request<T>(
 
 export const api = {
   health: () => request<{ status: string }>("/health/"),
-  scholarships: () => request<Scholarship[]>("/scholarships/", {}, null),
-  mentors: () => request<MentorPublic[]>("/mentors/", {}, null),
+  languages: () =>
+    request<{
+      default: string;
+      languages: { code: string; native_name: string }[];
+    }>("/auth/languages/"),
+  scholarships: (lang?: string) =>
+    request<Scholarship[]>("/scholarships/", {}, null, lang),
+  mentors: (lang?: string) => request<MentorPublic[]>("/mentors/", {}, null, lang),
   login: (email: string, password: string) =>
     request<{ user: AuthUser; tokens: Tokens }>("/auth/login/", {
       method: "POST",
@@ -42,10 +56,19 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   me: (token: string) => request<AuthUser>("/auth/me/", {}, token),
-  scholarshipMatches: (token: string) =>
-    request<MatchedScholarship[]>("/scholarships/matches/", {}, token),
-  mentorMatches: (token: string) =>
-    request<MatchedMentor[]>("/mentors/matches/", {}, token),
+  setLanguage: (token: string, preferred_language: string) =>
+    request<AuthUser>(
+      "/accounts/me/language/",
+      {
+        method: "PATCH",
+        body: JSON.stringify({ preferred_language }),
+      },
+      token,
+    ),
+  scholarshipMatches: (token: string, lang?: string) =>
+    request<MatchedScholarship[]>("/scholarships/matches/", {}, token, lang),
+  mentorMatches: (token: string, lang?: string) =>
+    request<MatchedMentor[]>("/mentors/matches/", {}, token, lang),
 };
 
 export type Tokens = { access: string; refresh: string };
@@ -58,6 +81,7 @@ export type AuthUser = {
   full_name: string;
   primary_role: string;
   roles: string[];
+  preferred_language?: string;
 };
 
 export type RegisterPayload = {
@@ -66,6 +90,7 @@ export type RegisterPayload = {
   first_name?: string;
   last_name?: string;
   role: "learner" | "mentor" | "scholarship_provider";
+  preferred_language?: "en" | "pt" | "es" | "fr";
   organisation_name?: string;
 };
 
@@ -77,6 +102,8 @@ export type Scholarship = {
   amount_display: string;
   deadline_at: string | null;
   country: string;
+  locale?: string;
+  translation_status?: string;
 };
 
 export type MatchedScholarship = Scholarship & {

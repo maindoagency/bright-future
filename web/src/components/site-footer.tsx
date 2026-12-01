@@ -1,42 +1,46 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 export function SiteFooter() {
+  const t = useTranslations("footer");
+  const brand = useTranslations();
+
   return (
     <footer className="border-t border-[var(--bf-border)] bg-[#eef7f4]">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--bf-teal-deep)]">
-            BrightFuture
+            {brand("brand")}
           </p>
-          <p className="mt-2 text-sm text-[var(--bf-muted)]">
-            One platform. More opportunities. Brighter futures.
-          </p>
+          <p className="mt-2 text-sm text-[var(--bf-muted)]">{t("tagline")}</p>
         </div>
         <div className="text-sm text-[var(--bf-muted)]">
-          <p className="font-semibold text-[var(--bf-ink)]">Explore</p>
+          <p className="font-semibold text-[var(--bf-ink)]">{t("explore")}</p>
           <ul className="mt-2 space-y-1">
             <li>
-              <Link href="/scholarships">Find scholarships</Link>
+              <Link href="/scholarships">{t("findScholarships")}</Link>
             </li>
             <li>
-              <Link href="/mentors">Find mentors</Link>
+              <Link href="/mentors">{t("findMentors")}</Link>
             </li>
             <li>
-              <Link href="/for-providers">For providers</Link>
+              <Link href="/for-providers">{t("forProviders")}</Link>
             </li>
           </ul>
         </div>
         <div className="text-sm text-[var(--bf-muted)]">
-          <p className="font-semibold text-[var(--bf-ink)]">Legal</p>
+          <p className="font-semibold text-[var(--bf-ink)]">{t("legal")}</p>
           <ul className="mt-2 space-y-1">
             <li>
-              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/privacy">{t("privacy")}</Link>
             </li>
             <li>
-              <Link href="/terms">Terms</Link>
+              <Link href="/terms">{t("terms")}</Link>
             </li>
             <li>
-              <Link href="/safeguarding">Safeguarding</Link>
+              <Link href="/safeguarding">{t("safeguarding")}</Link>
             </li>
           </ul>
         </div>

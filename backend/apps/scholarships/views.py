@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.utils.text import slugify
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -8,20 +9,37 @@ from apps.matching.services import score_scholarship
 from apps.providers.models import OrganisationMembership
 from apps.scholarships.models import SavedScholarship, Scholarship, ScholarshipStatus
 from apps.scholarships.serializers import ScholarshipSerializer
+from common.i18n import language_from_request
+
+
+def _scholarship_context(request):
+    return {"language": language_from_request(request, request.user)}
 
 
 class ScholarshipListView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        qs = Scholarship.objects.filter(status=ScholarshipStatus.PUBLISHED)
+        qs = (
+            Scholarship.objects.filter(status=ScholarshipStatus.PUBLISHED)
+            .select_related("organisation")
+            .prefetch_related("translations")
+        )
         country = request.query_params.get("country")
         if country:
             qs = qs.filter(country__iexact=country)
         q = request.query_params.get("q")
         if q:
-            qs = qs.filter(title__icontains=q)
-        return Response(ScholarshipSerializer(qs[:50], many=True).data)
+            qs = qs.filter(
+                Q(title__icontains=q)
+                | Q(translations__title__icontains=q)
+                | Q(translations__description__icontains=q)
+            ).distinct()
+        return Response(
+            ScholarshipSerializer(
+                qs[:50], many=True, context=_scholarship_context(request)
+            ).data
+        )
 
 
 class ScholarshipDetailView(APIView):
@@ -29,10 +47,16 @@ class ScholarshipDetailView(APIView):
 
     def get(self, request, scholarship_id):
         try:
-            item = Scholarship.objects.get(pk=scholarship_id)
+            item = (
+                Scholarship.objects.select_related("organisation")
+                .prefetch_related("translations")
+                .get(pk=scholarship_id)
+            )
         except Scholarship.DoesNotExist:
             return Response({"detail": "Not found"}, status=status.HTTP_404_NOT_FOUND)
-        return Response(ScholarshipSerializer(item).data)
+        return Response(
+            ScholarshipSerializer(item, context=_scholarship_context(request)).data
+        )
 
 
 class ScholarshipMatchesView(APIView):
@@ -45,9 +69,15 @@ class ScholarshipMatchesView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         results = []
-        for scholarship in Scholarship.objects.filter(status=ScholarshipStatus.PUBLISHED):
+        qs = (
+            Scholarship.objects.filter(status=ScholarshipStatus.PUBLISHED)
+            .select_related("organisation")
+            .prefetch_related("translations")
+        )
+        ctx = _scholarship_context(request)
+        for scholarship in qs:
             match = score_scholarship(learner, scholarship)
-            payload = ScholarshipSerializer(scholarship).data
+            payload = ScholarshipSerializer(scholarship, context=ctx).data
             payload.update(match)
             results.append(payload)
         results.sort(key=lambda x: x["score"], reverse=True)
