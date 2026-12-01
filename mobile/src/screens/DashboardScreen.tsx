@@ -10,6 +10,7 @@ import {
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { api } from "../api/client";
+import { BrandMark } from "../components/BrandMark";
 import {
   ErrorState,
   LoadingState,
@@ -99,6 +100,7 @@ export function DashboardScreen() {
         />
       }
     >
+      <BrandMark size={36} showWordmark />
       <View style={styles.headerRow}>
         <View style={{ flex: 1 }}>
           <Text style={styles.eyebrow}>Learner hub</Text>

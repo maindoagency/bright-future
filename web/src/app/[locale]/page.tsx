@@ -25,16 +25,20 @@ export default async function HomePage({ params }: Props) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(228,176,74,0.18),transparent_40%)]" />
 
         <div className="bf-page-shell relative flex min-h-[100svh] flex-col justify-end pb-16 pt-28 sm:pb-20">
-          <p className="bf-animate-in font-[family-name:var(--font-display)] text-[clamp(3.2rem,9vw,6.6rem)] font-extrabold leading-[0.92] tracking-[-0.04em]">
+          <div className="bf-animate-in mb-5 inline-flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white/10 shadow-lg ring-1 ring-white/25 backdrop-blur">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand-mark.svg" alt="" className="h-14 w-14" />
+          </div>
+          <p className="bf-animate-in bf-animate-in-delay-1 font-[family-name:var(--font-display)] text-[clamp(3.2rem,9vw,6.6rem)] font-extrabold leading-[0.92] tracking-[-0.04em]">
             {brand("brand")}
           </p>
-          <h1 className="bf-animate-in bf-animate-in-delay-1 mt-5 max-w-2xl text-[clamp(1.25rem,2.6vw,1.85rem)] font-medium leading-snug text-[#f3faf7]">
+          <h1 className="bf-animate-in bf-animate-in-delay-2 mt-5 max-w-2xl text-[clamp(1.25rem,2.6vw,1.85rem)] font-medium leading-snug text-[#f3faf7]">
             {t("headline")}
           </h1>
-          <p className="bf-animate-in bf-animate-in-delay-2 mt-4 max-w-xl text-[1.02rem] leading-relaxed text-white/78">
+          <p className="bf-animate-in bf-animate-in-delay-3 mt-4 max-w-xl text-[1.02rem] leading-relaxed text-white/78">
             {t("sub")}
           </p>
-          <div className="bf-animate-in bf-animate-in-delay-3 mt-9 flex flex-wrap gap-3">
+          <div className="bf-animate-in bf-animate-in-delay-4 mt-9 flex flex-wrap gap-3">
             <Link href="/register" className="bf-btn-primary">
               {t("ctaMentor")}
             </Link>

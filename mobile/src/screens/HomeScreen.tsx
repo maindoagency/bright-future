@@ -1,10 +1,11 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useTranslation } from "react-i18next";
+import { BrandMark } from "../components/BrandMark";
 import { LanguagePicker } from "../components/LanguagePicker";
 import { PrimaryButton } from "../components/ui";
-import { colors, spacing } from "../theme";
+import { colors, radii, spacing } from "../theme";
 import type { RootStackParamList } from "../navigation";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
@@ -15,83 +16,79 @@ export function HomeScreen({ navigation }: Props) {
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      <View style={styles.hero}>
-        <View style={styles.glowOne} />
-        <View style={styles.glowTwo} />
-        <View style={styles.langPanel}>
-          <LanguagePicker />
+      <ImageBackground
+        source={{
+          uri: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80",
+        }}
+        style={styles.hero}
+        imageStyle={styles.heroImage}
+      >
+        <View style={styles.scrim} />
+        <View style={styles.content}>
+          <View style={styles.langPanel}>
+            <LanguagePicker />
+          </View>
+          <BrandMark size={56} />
+          <Text style={styles.brand}>{t("brand")}</Text>
+          <Text style={styles.headline}>{t("tagline")}</Text>
+          <Text style={styles.support}>{t("home.subtitle")}</Text>
+          <View style={styles.actions}>
+            <PrimaryButton
+              label={t("getMatched")}
+              tone="amber"
+              onPress={() => navigation.navigate("Onboard")}
+            />
+            <PrimaryButton
+              label={t("dashboard.title")}
+              tone="light"
+              onPress={() => navigation.navigate("Main")}
+            />
+          </View>
         </View>
-        <Text style={styles.brand}>{t("brand")}</Text>
-        <Text style={styles.headline}>{t("tagline")}</Text>
-        <Text style={styles.support}>{t("home.subtitle")}</Text>
-        <View style={styles.actions}>
-          <PrimaryButton
-            label={t("getMatched")}
-            tone="amber"
-            onPress={() => navigation.navigate("Onboard")}
-          />
-          <PrimaryButton
-            label={t("dashboard.title")}
-            tone="teal"
-            onPress={() => navigation.navigate("Main")}
-          />
-        </View>
-      </View>
+      </ImageBackground>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bgDeep },
-  hero: {
-    flex: 1,
-    justifyContent: "flex-end",
+  hero: { flex: 1, justifyContent: "flex-end" },
+  heroImage: { resizeMode: "cover" },
+  scrim: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: "rgba(4, 28, 24, 0.72)",
+  },
+  content: {
     paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.xl * 1.5,
-    backgroundColor: colors.bgDeep,
+    paddingBottom: spacing.xl * 1.4,
+    gap: spacing.sm,
   },
   langPanel: {
-    marginBottom: spacing.lg,
-    backgroundColor: "rgba(255,255,255,0.92)",
-    borderRadius: 12,
+    alignSelf: "stretch",
+    marginBottom: spacing.md,
+    backgroundColor: "rgba(255,255,255,0.94)",
+    borderRadius: radii.md,
     padding: 12,
   },
-  glowOne: {
-    position: "absolute",
-    top: 80,
-    right: -40,
-    width: 220,
-    height: 220,
-    borderRadius: 220,
-    backgroundColor: "rgba(94, 234, 212, 0.18)",
-  },
-  glowTwo: {
-    position: "absolute",
-    bottom: 120,
-    left: -30,
-    width: 180,
-    height: 180,
-    borderRadius: 180,
-    backgroundColor: "rgba(251, 191, 36, 0.12)",
-  },
   brand: {
-    fontSize: 48,
+    marginTop: spacing.sm,
+    fontSize: 44,
     fontWeight: "900",
     color: colors.white,
-    letterSpacing: -1,
+    letterSpacing: -1.2,
   },
   headline: {
-    marginTop: spacing.md,
+    marginTop: spacing.xs,
     fontSize: 20,
     lineHeight: 28,
     fontWeight: "600",
     color: colors.teal50,
   },
   support: {
-    marginTop: spacing.sm,
+    marginTop: spacing.xs,
     fontSize: 15,
     lineHeight: 22,
-    color: "rgba(204, 251, 241, 0.85)",
+    color: "rgba(204, 251, 241, 0.88)",
   },
   actions: { marginTop: spacing.lg, gap: spacing.sm },
 });

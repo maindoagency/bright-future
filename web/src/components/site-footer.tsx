@@ -1,20 +1,18 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { BrandLogo } from "@/components/brand-logo";
 import { Link } from "@/i18n/navigation";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
-  const brand = useTranslations();
 
   return (
     <footer className="relative overflow-hidden border-t border-[var(--bf-border)] bg-[linear-gradient(180deg,#eaf3f0_0%,#f3f7f5_100%)]">
       <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(15,92,82,0.12),transparent_70%)]" />
       <div className="bf-page-shell relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[var(--bf-teal-deep)]">
-            {brand("brand")}
-          </p>
+          <BrandLogo />
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-[var(--bf-muted)]">
             {t("tagline")}
           </p>

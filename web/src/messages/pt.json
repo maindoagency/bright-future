@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "BrightFuture — Mentores, bolsas, futuros mais brilhantes",
-    "description": "Uma plataforma que liga alunos a mentores e bolsas e acompanha o progresso."
+    "description": "O BrightFuture ajuda alunos em todo o mundo a encontrar mentores, descobrir bolsas e acompanhar o progresso educacional em português, inglês, espanhol e francês.",
+    "keywords": "bolsas de estudo, mentores, educação, orientação profissional, estudantes, universidades, BrightFuture, mentoria",
+    "ogAlt": "Mentores e bolsas para alunos em todo o mundo"
   },
   "brand": "BrightFuture",
   "nav": {

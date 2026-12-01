@@ -6,13 +6,20 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "brightfuture",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#07352f"
+    },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.brightfuture.app"
+      "bundleIdentifier": "com.brightfuture.app",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0b3d38",
+        "backgroundColor": "#07352f",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -21,8 +28,18 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "BrightFuture",
+      "shortName": "BrightFuture",
+      "themeColor": "#07352f",
+      "backgroundColor": "#f3f7f5",
+      "description": "Match with mentors, discover scholarships, and track your progress worldwide."
     },
-    "plugins": ["expo-status-bar"]
+    "plugins": ["expo-status-bar", "expo-localization"],
+    "extra": {
+      "eas": {
+        "projectId": "brightfuture-local"
+      }
+    }
   }
 }

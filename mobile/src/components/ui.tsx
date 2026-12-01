@@ -41,7 +41,7 @@ export function PrimaryButton({
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  tone?: "teal" | "amber" | "ghost";
+  tone?: "teal" | "amber" | "ghost" | "light";
 }) {
   return (
     <Pressable
@@ -52,6 +52,7 @@ export function PrimaryButton({
         tone === "teal" && styles.buttonTeal,
         tone === "amber" && styles.buttonAmber,
         tone === "ghost" && styles.buttonGhost,
+        tone === "light" && styles.buttonLight,
         (pressed || disabled) && { opacity: 0.7 },
       ]}
     >
@@ -60,6 +61,7 @@ export function PrimaryButton({
           styles.buttonLabel,
           tone === "ghost" && { color: colors.teal800 },
           tone === "amber" && { color: colors.teal950 },
+          tone === "light" && { color: colors.white },
         ]}
       >
         {label}
@@ -187,21 +189,26 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   button: {
-    borderRadius: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    borderRadius: 999,
+    paddingHorizontal: 18,
+    paddingVertical: 13,
     alignItems: "center",
   },
   buttonTeal: {
     backgroundColor: colors.teal800,
   },
   buttonAmber: {
-    backgroundColor: colors.amber,
+    backgroundColor: colors.goldBright,
   },
   buttonGhost: {
     backgroundColor: "transparent",
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  buttonLight: {
+    backgroundColor: "rgba(255,255,255,0.1)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.35)",
   },
   buttonLabel: {
     color: colors.white,

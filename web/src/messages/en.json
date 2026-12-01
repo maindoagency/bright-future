@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "BrightFuture — Mentors, scholarships, brighter futures",
-    "description": "One platform that matches learners with mentors and scholarships and tracks progress."
+    "description": "BrightFuture helps learners worldwide find mentors, discover scholarships they qualify for, and track educational progress in English, Portuguese, Spanish and French.",
+    "keywords": "scholarships, mentors, education, bursaries, career guidance, students, universities, BrightFuture, mentoring, study abroad",
+    "ogAlt": "Mentors and scholarships for learners worldwide"
   },
   "brand": "BrightFuture",
   "nav": {

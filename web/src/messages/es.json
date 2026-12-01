@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "BrightFuture — Mentores, becas, futuros más brillantes",
-    "description": "Una plataforma que conecta estudiantes con mentores y becas y registra el progreso."
+    "description": "BrightFuture ayuda a estudiantes de todo el mundo a encontrar mentores, descubrir becas y seguir su progreso educativo en español, inglés, portugués y francés.",
+    "keywords": "becas, mentores, educación, orientación profesional, estudiantes, universidades, BrightFuture, mentoría",
+    "ogAlt": "Mentores y becas para estudiantes en todo el mundo"
   },
   "brand": "BrightFuture",
   "nav": {

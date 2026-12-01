@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { BrandLogo } from "@/components/brand-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export function SiteHeader() {
   const t = useTranslations("nav");
-  const brand = useTranslations();
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -37,13 +37,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="bf-page-shell flex h-16 items-center justify-between gap-4">
-        <Link
-          href="/"
-          className={`font-[family-name:var(--font-display)] text-xl font-extrabold tracking-tight ${
-            overHero ? "text-white" : "text-[var(--bf-teal-deep)]"
-          }`}
-        >
-          {brand("brand")}
+        <Link href="/" className="shrink-0">
+          <BrandLogo light={overHero} />
         </Link>
         <nav
           className={`hidden items-center gap-7 text-[0.92rem] md:flex ${
