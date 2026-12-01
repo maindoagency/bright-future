@@ -83,7 +83,7 @@ export function ScholarshipsScreen() {
   async function toggleSave(item: ScholarshipMatch) {
     try {
       if (item.saved) await api.unsaveScholarship(item.id);
-      else await api.saveScholarship(item.id);
+      else await api.toggleSaveScholarship(item.id);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not update save.");

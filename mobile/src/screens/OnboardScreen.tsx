@@ -40,10 +40,14 @@ export function OnboardScreen({ navigation }: Props) {
     setLoading(true);
     setError("");
     try {
-      const [metaData, learner] = await Promise.all([
-        api.meta(),
-        api.getLearner(),
-      ]);
+      let learner;
+      try {
+        learner = await api.getLearner();
+      } catch {
+        await api.login("learner@brightfuture.local", "Learner123!");
+        learner = await api.getLearner();
+      }
+      const metaData = await api.meta();
       setMeta(metaData);
       if (learner.onboarded) {
         setName(learner.name);

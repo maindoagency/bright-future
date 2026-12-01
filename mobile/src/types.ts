@@ -19,7 +19,7 @@ export type Interest =
   | "stem";
 
 export interface MentorMatch {
-  id: number;
+  id: string;
   name: string;
   title: string;
   organization: string;
@@ -35,7 +35,7 @@ export interface MentorMatch {
 }
 
 export interface ScholarshipMatch {
-  id: number;
+  id: string;
   name: string;
   provider: string;
   amount: string;
@@ -63,7 +63,6 @@ export interface Milestone {
 }
 
 export interface LearnerProfile {
-  id?: number;
   device_id: string;
   name: string;
   school: string;
@@ -72,9 +71,9 @@ export interface LearnerProfile {
   fields: Field[];
   interests: Interest[];
   onboarded: boolean;
-  connected_mentor_ids: number[];
-  saved_scholarship_ids: number[];
-  applied_scholarship_ids: number[];
+  connected_mentor_ids: string[];
+  saved_scholarship_ids: string[];
+  applied_scholarship_ids: string[];
   milestones: Milestone[];
 }
 

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --bf-bg: #f4faf8;
+  --bf-ink: #0b2e2a;
+  --bf-teal: #115e59;
+  --bf-teal-deep: #0b3d38;
+  --bf-amber: #d97706;
+  --bf-muted: rgba(11, 46, 42, 0.68);
+  --bf-border: rgba(11, 46, 42, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--bf-bg);
+  --color-foreground: var(--bf-ink);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+}
+
+body {
+  background: var(--bf-bg);
+  color: var(--bf-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+}

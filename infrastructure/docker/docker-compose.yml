@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: brightfuture
+      POSTGRES_USER: brightfuture
+      POSTGRES_PASSWORD: brightfuture
+    ports:
+      - "5432:5432"
+    volumes:
+      - bf_pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ../../backend
+      dockerfile: ../infrastructure/docker/Dockerfile.api
+    environment:
+      DJANGO_DEBUG: "1"
+      POSTGRES_HOST: db
+      POSTGRES_DB: brightfuture
+      POSTGRES_USER: brightfuture
+      POSTGRES_PASSWORD: brightfuture
+    ports:
+      - "8765:8765"
+    depends_on:
+      - db
+      - redis
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py seed_r1 &&
+             python manage.py runserver 0.0.0.0:8765"
+
+volumes:
+  bf_pg:

@@ -62,9 +62,7 @@ export function MentorsScreen() {
 
   async function toggleConnect(mentor: MentorMatch) {
     try {
-      if (mentor.connected) {
-        await api.disconnectMentor(mentor.id);
-      } else {
+      if (!mentor.connected) {
         await api.connectMentor(mentor.id);
       }
       await load();

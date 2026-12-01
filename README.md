@@ -1,77 +1,74 @@
 # BrightFuture
 
-BrightFuture matches learners with mentors and scholarships and records progress.
+**One platform. More opportunities. Brighter futures.**
 
-This repo has two parts:
+Production-oriented education platform: mentors, scholarships, applications, progress tracking and (roadmap) AI mentoring — shared Django API for web and mobile.
 
-- **`backend/`** — Django + Django REST Framework API (SQLite for local use)
-- **`mobile/`** — React Native (Expo) TypeScript app that talks to the API
+## Repository layout
 
-## Quick start
+| Path | App |
+|------|-----|
+| `backend/` | Django + DRF (`/api/v1`) |
+| `web/` | Next.js public site + role dashboards |
+| `mobile/` | Expo React Native (TypeScript) |
+| `infrastructure/` | Docker Compose + Terraform skeleton |
+| `docs/` | Architecture, DB schema, API contracts, roadmap |
 
-### 1. Backend (Django)
+## Quick start (local)
+
+### 1. Backend
 
 ```bash
 cd backend
 python3 -m pip install -r requirements.txt
 python3 manage.py migrate
-python3 manage.py seed_data
+python3 manage.py seed_r1
 python3 manage.py runserver 8765
 ```
 
-API base: `http://127.0.0.1:8765/api/`
+- API health: http://127.0.0.1:8765/api/v1/health/
+- Swagger: http://127.0.0.1:8765/api/docs/
 
-Useful endpoints:
+**Demo accounts (from `seed_r1`)**
 
-| Method | Path | Purpose |
-|--------|------|---------|
-| GET | `/api/health/` | Health check |
-| GET | `/api/meta/` | Fields, interests, grades |
-| GET/PUT | `/api/learner/me/` | Learner profile (`X-Device-Id` header) |
-| GET | `/api/dashboard/` | Ranked overview |
-| GET | `/api/mentors/matches/` | Ranked mentors |
-| POST/DELETE | `/api/mentors/<id>/connect/` | Connect / disconnect |
-| GET | `/api/scholarships/matches/` | Ranked scholarships |
-| POST/DELETE | `/api/scholarships/<id>/save/` | Save / unsave |
-| POST | `/api/scholarships/<id>/apply/` | Start application |
-| GET | `/api/progress/` | Milestones and activity |
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@brightfuture.local | ChangeMeAdmin123! |
+| Learner | learner@brightfuture.local | Learner123! |
+| Provider | provider@brightfuture.local | Provider123! |
+| Mentors | thandiwe@… / neo@… / samuel@… | Mentor123! |
 
-Learners are keyed by the `X-Device-Id` header (created and stored on the device).
+### 2. Web
 
-### 2. Mobile (React Native + TypeScript)
+```bash
+cd web
+cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://127.0.0.1:8765
+npm install
+npm run dev -- --port 3851
+```
+
+### 3. Mobile
 
 ```bash
 cd mobile
-npm install
-npx expo start
-```
-
-Then press `i` (iOS simulator), `a` (Android emulator), or `w` (web preview).
-
-Optional API URL override:
-
-```bash
 EXPO_PUBLIC_API_URL=http://127.0.0.1:8765 npx expo start
 ```
 
-Defaults:
-
-- iOS / web → `http://127.0.0.1:8765`
-- Android emulator → `http://10.0.2.2:8765`
-
-### Web preview (Expo)
+### Docker (API + Postgres + Redis)
 
 ```bash
-cd mobile
-EXPO_PUBLIC_API_URL=http://127.0.0.1:8765 npm run web
+docker compose -f infrastructure/docker/docker-compose.yml up --build
 ```
 
-## App flow
+## Documentation
 
-1. Open **BrightFuture** → **Get matched**
-2. Save fields, interests, and a goal (stored via Django)
-3. Browse ranked **Mentors** and **Scholarships**
-4. Connect, save, and start applications
-5. Track **Progress** milestones
+- [Architecture blueprint](docs/architecture/README.md)
+- [Development roadmap](docs/architecture/development-roadmap.md)
+- [Database schema](docs/database/schema.md)
+- [API v1 contracts](docs/api/v1-contracts.md)
 
-Sample mentors and scholarships ship with `python3 manage.py seed_data`.
+## Release status
+
+**Release 1 foundation is in progress:** auth, roles, scholarships, applications, mentorship requests, matching, admin KPIs, Next.js shell, mobile API v1 client.
+
+Later releases: AI mentoring, full dashboards per role, AWS production, store builds — see the roadmap. Do not treat unfinished modules as production-complete.
