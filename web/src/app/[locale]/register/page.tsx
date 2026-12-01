@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, type RegisterPayload } from "@/lib/api";
+import { setAuthSession } from "@/lib/auth-storage";
 import { routing, type AppLocale } from "@/i18n/routing";
 
 export default function RegisterPage() {
@@ -36,10 +37,12 @@ export default function RegisterPage() {
         organisation_name:
           role === "scholarship_provider" ? form.organisation_name : undefined,
       });
-      localStorage.setItem("bf_access", result.tokens.access);
-      localStorage.setItem("bf_refresh", result.tokens.refresh);
-      localStorage.setItem("bf_role", result.user.primary_role);
-      localStorage.setItem("bf_locale", preferredLanguage);
+      setAuthSession({
+        access: result.tokens.access,
+        refresh: result.tokens.refresh,
+        role: result.user.primary_role,
+        locale: preferredLanguage,
+      });
       router.push(
         role === "mentor"
           ? "/mentor"

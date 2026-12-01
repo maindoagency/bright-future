@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { getAccessToken } from "@/lib/auth-storage";
 
 type Dashboard = {
   users_total: number;
@@ -26,7 +27,7 @@ export default function AdminPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("bf_access");
+    const token = getAccessToken();
     if (!token) {
       setError(t("adminDenied"));
       return;

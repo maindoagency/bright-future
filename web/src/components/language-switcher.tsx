@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { getAccessToken, setPreferredLocale } from "@/lib/auth-storage";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8765";
@@ -14,8 +15,8 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const pathname = usePathname();
 
   async function onChange(next: AppLocale) {
-    localStorage.setItem("bf_locale", next);
-    const token = localStorage.getItem("bf_access");
+    setPreferredLocale(next);
+    const token = getAccessToken();
     if (token) {
       try {
         await fetch(`${API_BASE}/api/v1/accounts/me/language/`, {

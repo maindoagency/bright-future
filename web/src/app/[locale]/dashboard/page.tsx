@@ -10,6 +10,7 @@ import {
   type MatchedMentor,
   type MatchedScholarship,
 } from "@/lib/api";
+import { getAccessToken } from "@/lib/auth-storage";
 
 export default function LearnerDashboardPage() {
   const t = useTranslations("dashboard");
@@ -20,7 +21,7 @@ export default function LearnerDashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("bf_access");
+    const token = getAccessToken();
     if (!token) {
       setError(t("pleaseLogin"));
       return;

@@ -5,13 +5,14 @@ import { FormEvent, useState } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
+import { setAuthSession } from "@/lib/auth-storage";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
-  const [email, setEmail] = useState("learner@brightfuture.local");
-  const [password, setPassword] = useState("Learner123!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -21,10 +22,12 @@ export default function LoginPage() {
     setError("");
     try {
       const result = await api.login(email, password);
-      localStorage.setItem("bf_access", result.tokens.access);
-      localStorage.setItem("bf_refresh", result.tokens.refresh);
-      localStorage.setItem("bf_role", result.user.primary_role);
-      localStorage.setItem("bf_locale", result.user.preferred_language || locale);
+      setAuthSession({
+        access: result.tokens.access,
+        refresh: result.tokens.refresh,
+        role: result.user.primary_role,
+        locale: result.user.preferred_language || locale,
+      });
       if (result.user.preferred_language && result.user.preferred_language !== locale) {
         await api.setLanguage(result.tokens.access, locale);
       }
@@ -60,6 +63,8 @@ export default function LoginPage() {
             <input
               className="mt-1.5 w-full rounded-xl border border-[var(--bf-border)] bg-[var(--bf-bg)] px-3.5 py-2.5 outline-none transition focus:border-[var(--bf-teal)]"
               type="email"
+              name="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -70,6 +75,8 @@ export default function LoginPage() {
             <input
               className="mt-1.5 w-full rounded-xl border border-[var(--bf-border)] bg-[var(--bf-bg)] px-3.5 py-2.5 outline-none transition focus:border-[var(--bf-teal)]"
               type="password"
+              name="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
