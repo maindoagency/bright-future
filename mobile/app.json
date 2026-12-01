@@ -25,7 +25,10 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "package": "com.brightfuture.app",
-      "predictiveBackGestureEnabled": false
+      "versionCode": 1,
+      "permissions": [],
+      "predictiveBackGestureEnabled": false,
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.brightfuture.app"
     },
     "web": {
       "favicon": "./assets/favicon.png",
